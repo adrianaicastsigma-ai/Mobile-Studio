@@ -1528,6 +1528,25 @@ pub fn mobile_floating_windows() -> bool {
     )
 }
 
+/// Sets the interface mode (see interface_mode); the platform
+/// default is removed from the saved settings instead of stored.
+pub fn set_interface_mode(mode: InterfaceMode) {
+    let dflt = if cfg!(target_os = "android") || mobile_floating_windows() {
+        InterfaceMode::Mobile
+    } else {
+        InterfaceMode::Desktop
+    };
+    let val = match mode {
+        InterfaceMode::Mobile => "mobile",
+        InterfaceMode::Desktop => "desktop",
+    };
+    let dflt_val = match dflt {
+        InterfaceMode::Mobile => "mobile",
+        InterfaceMode::Desktop => "desktop",
+    };
+    set_choice("interface_mode", val, dflt_val);
+}
+
 pub fn set_mobile_floating_windows(on: bool) {
     set_bool("mobile_floating_windows", on);
 }
@@ -1990,11 +2009,11 @@ pub fn bool_default(key: &str) -> bool {
         | "project_any_path"
         | "builtin_plugins"
         | "perf_overlay"
-        | "virtual_mouse"
         | "virtual_mouse_natural_scroll"
         | "camera_invert_y" => false,
         "debug_logging" => cfg!(target_os = "android"),
-        "mobile_floating_windows" | "editor_joystick" => cfg!(target_os = "android"),
+        "mobile_floating_windows" => cfg!(target_os = "android"),
+        "editor_joystick" | "virtual_mouse" => mobile_interface(),
         _ => true,
     }
 }

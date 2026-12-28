@@ -9,8 +9,8 @@ icon: ../../assets/icons/rustudio-512.png
 android:
   manifest:
     package: com.mobilestudio.android
-    version_name: "1.2.6"
-    version_code: 16842790
+    version_name: "1.2.7"
+    version_code: 16842791
     sdk:
       # API 26: VibrationEffect (HapticService); 28: DisplayCutout
       # (ScreenGui.ScreenInsets); 30: WindowInsets.Type.ime (the keyboard's

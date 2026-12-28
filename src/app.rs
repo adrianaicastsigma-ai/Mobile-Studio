@@ -6410,6 +6410,17 @@ impl RustudioApp {
                                 .color(theme::current().text),
                         );
                         ui.add_space(6.0);
+                        if ui
+                            .small_button(if rustudio_core::rustudio_settings::mobile_interface() { "Mobile" } else { "Desktop" })
+                            .on_hover_text("Interface mode: click to switch between Mobile (touch) and Desktop (mouse/keyboard)")
+                            .clicked()
+                        {
+                            rustudio_core::rustudio_settings::set_interface_mode(if rustudio_core::rustudio_settings::mobile_interface() {
+                                rustudio_core::rustudio_settings::InterfaceMode::Desktop
+                            } else {
+                                rustudio_core::rustudio_settings::InterfaceMode::Mobile
+                            });
+                        }
                         ed.studio_menu_bar(ui);
                     });
                 });
