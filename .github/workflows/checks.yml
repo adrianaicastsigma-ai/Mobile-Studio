@@ -24,6 +24,6 @@ jobs:
         with:
           key: workspace-tests
       - name: Install Linux audio/input dev headers
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libasound2-dev libudev-dev
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libasound2-dev libudev-dev xvfb mesa-vulkan-drivers
       - name: Cargo test (workspace)
-        run: cargo test --locked --workspace
+        run: xvfb-run -a -s "-screen 0 1280x800x24" cargo test --locked --workspace
