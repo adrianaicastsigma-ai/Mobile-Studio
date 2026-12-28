@@ -1921,6 +1921,7 @@ pub fn shown(o: &Opt) -> Shown {
         "editor_joystick" => Shown::Bool(joystick_enabled()),
         "show_view_selector" => Shown::Bool(show_view_selector()),
         "ui_scale" => Shown::Choice(ui_scale_choice_index()),
+        "interface_mode" => Shown::Choice(if mobile_interface() { 1 } else { 0 }),
         "virtual_mouse" => Shown::Bool(virtual_mouse_enabled()),
         "virtual_mouse_sensitivity" => Shown::Choice(performance_choice("virtual_mouse_sensitivity")),
         "virtual_mouse_auto_hide" => Shown::Bool(virtual_mouse_auto_hide()),
