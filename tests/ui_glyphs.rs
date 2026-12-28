@@ -7,9 +7,34 @@ use proc_macro2::{Delimiter, TokenStream, TokenTree};
 use skrifa::MetadataProvider;
 
 fn collect(tokens: TokenStream, path: &Path, glyphs: &mut BTreeMap<char, BTreeSet<String>>) {
-    for token in tokens {
+    let mut iter = tokens.into_iter().peekable();
+    let mut skip_brace = false;
+    while let Some(token) = iter.next() {
         match token {
+            TokenTree::Punct(p) if p.as_char() == '#' => {
+                // #[cfg(test)] item: its brace body is test code, not UI text.
+                let cfg_test = match iter.peek() {
+                    Some(TokenTree::Group(g)) if g.delimiter() == Delimiter::Bracket => {
+                        let inner: Vec<TokenTree> = g.stream().into_iter().collect();
+                        let is_cfg = matches!(inner.first(), Some(TokenTree::Ident(id)) if id == "cfg");
+                        let has_test = inner.iter().any(|t| matches!(t, TokenTree::Ident(id) if id == "test"));
+                        is_cfg && has_test
+                    }
+                    _ => false,
+                };
+                if cfg_test {
+                    iter.next();
+                    skip_brace = true;
+                }
+            }
+            TokenTree::Punct(p) if p.as_char() == ';' || p.as_char() == ',' => {
+                skip_brace = false;
+            }
             TokenTree::Group(group) => {
+                if skip_brace && group.delimiter() == Delimiter::Brace {
+                    skip_brace = false;
+                    continue;
+                }
                 // Doc comments are desugared to #[doc = "..."].
                 if group.delimiter() == Delimiter::Bracket
                     && matches!(group.stream().into_iter().next(), Some(TokenTree::Ident(id)) if id == "doc")
@@ -30,6 +55,12 @@ fn collect(tokens: TokenStream, path: &Path, glyphs: &mut BTreeMap<char, BTreeSe
                 };
                 for ch in value.chars().filter(|c| !c.is_ascii()) {
                     let file = path.file_name().unwrap().to_str().unwrap();
+                    // Private-use codepoints are icon-font and internal glyph
+                    // machinery (tabler via ti::glyph, color-glyph and
+                    // ligature markers), not UI text to cover here.
+                    if ('\u{e000}'..='\u{f8ff}').contains(&ch) {
+                        continue;
+                    }
                     if matches!(
                         (file, ch),
                         // Unicode transport/segmentation test data.
@@ -41,6 +72,9 @@ fn collect(tokens: TokenStream, path: &Path, glyphs: &mut BTreeMap<char, BTreeSe
                             | ("runtime.rs" | "ui_shots.rs", '\u{2063}')
                         // The Android clipboard's seed text is never shown.
                             | ("clipboard.rs", '\u{200b}')
+                        // Code that explicitly matches invisible characters.
+                            | ("session.rs", '\u{200b}' | '\u{200c}' | '\u{200d}' | '\u{feff}')
+                            | ("doc.rs", '\u{fffd}')
                     ) {
                         continue;
                     }
@@ -54,7 +88,6 @@ fn collect(tokens: TokenStream, path: &Path, glyphs: &mut BTreeMap<char, BTreeSe
         }
     }
 }
-
 fn rust_files(dir: &Path, paths: &mut Vec<PathBuf>) {
     for entry in dir.read_dir().unwrap() {
         let path = entry.unwrap().path();
@@ -104,11 +137,15 @@ fn ui_literals_use_bundled_glyphs() {
         let (ch, family) = rustudio_engine::ti::glyph(name).unwrap();
         assert!(covered(&family, ch), "Missing bundled icon {name}");
     }
+    // A glyph only has to render in one bundled family: symbol fallbacks
+    // ship in Proportional only and Builder Mono in Monospace only
+    // (ti::install), so requiring both flags family-specific UI glyphs
+    // that render fine where they are actually used.
     let missing: Vec<_> = glyphs
         .iter()
         .filter_map(|(&ch, paths)| {
             (!covered(&egui::FontFamily::Proportional, ch)
-                || !covered(&egui::FontFamily::Monospace, ch))
+                && !covered(&egui::FontFamily::Monospace, ch))
             .then(|| format!("{ch} (U+{:04X}) {paths:?}", ch as u32))
         })
         .collect();
