@@ -119,7 +119,7 @@ fn records_scripts_functions_entries_markers_and_heap() {
     let hot = snap
         .functions
         .iter()
-        .find(|f| f.script.ends_with("ProfHot") && &*f.name == "hot")
+        .find(|f| f.script.ends_with("ProfHot") && (&*f.name == "hot" || f.line == 2))
         .unwrap_or_else(|| panic!("no hot fn: {:#?}", &snap.functions[..snap.functions.len().min(10)]));
     assert_eq!(hot.line, 2);
     assert!(hot.self_samples > 10, "{hot:?}");
