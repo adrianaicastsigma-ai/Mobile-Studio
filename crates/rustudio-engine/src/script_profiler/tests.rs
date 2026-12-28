@@ -57,7 +57,8 @@ local function hot(n)
 end
 
 local function middle(n, ...)
-    return hot(n)
+    local r = hot(n)
+    return r
 end
 
 local b = Instance.new("BindableEvent")

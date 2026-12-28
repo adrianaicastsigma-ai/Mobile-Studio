@@ -581,12 +581,12 @@ for _, l in out do print(l) end
             r#"axis 0.3378807008266449, 0.4807199537754059, 0.8091631531715393 0.381564736366272"#,
         ],
     );
-    // Studio's value (x86). An aarch64 build fuses the slerp's multiply-adds,
+    // Studio's value (x86). Fused builds (aarch64, and x86_64 with FMA) fuse the slerp's multiply-adds,
     // which leaves sin(0.5) one f32 step higher (0.479425579).
     let lerp = r#"lerp 0.5, 1, 1.5, 0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 2, 3, 4"#;
     let fused = lerp.replace("0.47942555", "0.479425579");
     assert!(
-        text.iter().any(|t| t == lerp || (cfg!(target_arch = "aarch64") && *t == fused)),
+        text.iter().any(|t| t == lerp || *t == fused),
         "{lerp:?} not in {text:#?}"
     );
 }

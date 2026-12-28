@@ -856,8 +856,19 @@ mod tests {
     }
 
     fn run(t: &mut Touch, ctx: &egui::Context, events: Vec<Event>) -> Vec<Event> {
+        // Real frames advance frame_no every call; the tick and look
+        // guards compare against the start frame, so a constant 1
+        // here would never let long-press or look transitions fire.
+        thread_local! {
+            static FRAME: std::cell::Cell<u64> = const { std::cell::Cell::new(1) };
+        }
+        let frame_no = FRAME.with(|f| {
+            let n = f.get();
+            f.set(n + 1);
+            n
+        });
         let mut raw = egui::RawInput { events, ..Default::default() };
-        t.filter(ctx, &mut raw, 1);
+        t.filter(ctx, &mut raw, frame_no);
         raw.events
     }
 
