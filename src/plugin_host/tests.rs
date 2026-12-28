@@ -455,7 +455,7 @@ fn plugins_folder_order() {
     let names: Vec<String> = source::dir_order(&dir).unwrap().iter().map(|s| s.plugin_name()).collect();
     assert_eq!(
         names,
-        ["user_Aa.lua", "user_b.LUA", "user_Sub/Deeper/D.lua", "user_Sub/In.lua", "user_Zz.lua", "user_Ab.rbxmx", "user_Zy.rbxmx", "user_M.rbxm"]
+        ["user_Aa.lua", "user_b.LUA", "user_skip.luau", "user_Sub/Deeper/D.lua", "user_Sub/In.lua", "user_Zz.lua", "user_Ab.rbxmx", "user_Zy.rbxmx", "user_M.rbxm"]
     );
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -2282,8 +2282,8 @@ mod tests {
         mgr.fill_hit_rects_filtered(&mut hit_rects, pm_filter);
         mgr.fill_drag_handle_rects_filtered(&mut drag_rects, pm_filter);
         assert_eq!(hit_rects.len(), 2, "only Plugin and AnimEditor should be hit-tested in Plugin Mode");
-        // Each expanded window contributes 1 title-bar drag rect + 1 bottom-right resize corner rect.
-        assert_eq!(drag_rects.len(), 4);
+        // Each expanded window contributes title-bar drag + corner + right-edge + bottom-edge rects.
+        assert_eq!(drag_rects.len(), 8);
 
         // Drag both Tab::Plugin(2) and Tab::AnimEditor and verify movement + bounds clamping.
         let plug_id = window_id_for_tab(&Tab::Plugin(2));

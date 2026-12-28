@@ -12278,7 +12278,7 @@ mod tests {
         }
 
         // Verify dope sheet uses virtualized show_rows
-        let source = include_str!("anim_editor.rs");
+        let source = include_str!("anim_editor/redesign_ui.rs");
         let prod = source.split("#[cfg(test)]").next().unwrap_or(source);
         assert!(
             prod.contains(".show_rows(ui, row_h, tree_rows.len()"),

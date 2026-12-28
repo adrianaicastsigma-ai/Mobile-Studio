@@ -1257,6 +1257,7 @@ mod tests {
     fn pill_and_pad_rects_are_exported_protected_and_foreground() {
         rustudio_core::rustudio_settings::set_virtual_mouse_enabled(true);
         let ctx = egui::Context::default();
+        rustudio_engine::ti::install(&ctx);
         let screen = Rect::from_min_max(Pos2::ZERO, Pos2::new(800.0, 400.0));
         let mut vm = VirtualMousePad::new();
         let mut zones = Zones { viewport: screen, frame: 1, ..Default::default() };
@@ -1301,6 +1302,7 @@ mod tests {
         rustudio_core::rustudio_settings::set_virtual_mouse_enabled(true);
         let _ = test_capture::take_events();
         let ctx = egui::Context::default();
+        rustudio_engine::ti::install(&ctx);
         let screen = Rect::from_min_max(Pos2::ZERO, Pos2::new(800.0, 400.0));
         let mut vm = VirtualMousePad::new();
         vm.collapsed = true;
@@ -1394,6 +1396,7 @@ mod tests {
         rustudio_core::rustudio_settings::set_virtual_mouse_enabled(true);
         let _ = test_capture::take_events();
         let ctx = egui::Context::default();
+        rustudio_engine::ti::install(&ctx);
         let screen = Rect::from_min_max(Pos2::ZERO, Pos2::new(800.0, 400.0));
         let mut vm = VirtualMousePad::new();
         let mut touch = Touch::default();
