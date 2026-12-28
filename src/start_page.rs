@@ -871,6 +871,35 @@ impl Editor {
             crate::icons::logo(ui, 26.0);
             ui.add_space(6.0);
             ui.label(RichText::new("Mobile Studio").size(17.0).strong().color(theme::current().text));
+            ui.add_space(10.0);
+            let mobile_now = rustudio_core::rustudio_settings::mobile_interface();
+            let (m_fill, d_fill) = if mobile_now {
+                (theme::current().accent, theme::current().pill_bg)
+            } else {
+                (theme::current().pill_bg, theme::current().accent)
+            };
+            if ui
+                .add(
+                    egui::Button::new("Mobile").fill(m_fill).min_size(egui::vec2(150.0, 52.0)),
+                )
+                .on_hover_text("Touch-friendly interface with on-screen controls")
+                .clicked()
+            {
+                rustudio_core::rustudio_settings::set_interface_mode(
+                    rustudio_core::rustudio_settings::InterfaceMode::Mobile,
+                );
+            }
+            if ui
+                .add(
+                    egui::Button::new("Desktop").fill(d_fill).min_size(egui::vec2(150.0, 52.0)),
+                )
+                .on_hover_text("Mouse and keyboard interface with ribbon and docks")
+                .clicked()
+            {
+                rustudio_core::rustudio_settings::set_interface_mode(
+                    rustudio_core::rustudio_settings::InterfaceMode::Desktop,
+                );
+            }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let label = if self.game.account.signed_in() {
                     self.game
