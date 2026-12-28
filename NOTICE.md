@@ -1,6 +1,6 @@
-# NOTICE - Rustudio Fork
+# NOTICE - Mobile Studio
 
-Rustudio Fork is a modified fork, not an official Rustudio release.
+Mobile Studio is a modified fork, not an official Rustudio release.
 
 ## Upstream
 
@@ -11,12 +11,14 @@ Rustudio Fork is a modified fork, not an official Rustudio release.
 
 GPL-3.0-only (see LICENSE; LICENSE-MIT is retained from upstream). Copyright in the original and upstream work remains with its respective authors. This fork must comply with the GPL-3.0 license and preserve this attribution.
 
-## Modifications in this fork
+## Modifications in this fork (Mobile Studio)
 
-1. Side-by-side identity. Android package renamed from com.logosforgestudios.rustudio to com.rustudiofork.android across crates/rustudio-android/manifest.yaml, the Java sources (moved to java/com/rustudiofork/android/), the JNI symbols in crates/rustudio-android/src/lib.rs, the SAF provider authority (com.rustudiofork.android.documents), and the CI workflow. The app label is now Rustudio Fork, so it installs beside upstream instead of overwriting it. The committed classes.dex is regenerated from these Java sources by CI before packaging.
-2. Own release feed. The in-app updater and changelog screens now read releases from adrianaicastsigma-ai/rustudio-fork instead of upstream.
-3. Version 1.1.4 (workspace crates in Cargo.toml/Cargo.lock and version_name/version_code in manifest.yaml).
-4. CI signing. The universal-apk job signs with this fork's own ANDROID_SIGNING_PEM repository secret; APK and library file names are unchanged from upstream.
-5. README, fork notices, and issue-template links point at this repository.
+1. Identity. Android package renamed from com.logosforgestudios.rustudio to com.mobilestudio.android across crates/rustudio-android/manifest.yaml, the Java sources (moved to java/com/mobilestudio/android/), the JNI symbols in crates/rustudio-android/src/lib.rs, the SAF provider authority (com.mobilestudio.android.documents), and the CI workflow. The app label is Mobile Studio, so it installs beside upstream instead of overwriting it. The committed classes.dex is regenerated from these Java sources by CI before packaging. Window title, notification channel name, SAF root names and error dialogs show Mobile Studio.
+2. Red and black UI. The default dark theme palette (src/theme.rs: dark_palette and the legacy constants) was re-skinned from blue-on-slate to red (#E11D2E accents, selection and tabs) on near-black surfaces.
+3. Potato-device defaults. The Android automatic graphics quality now starts at level 1 (src/mech.rs QUALITY_DEFAULT_PHONE) instead of level 3, so low-end devices begin at the lowest quality and Automatic raises it only when the device can take it.
+4. Own release feed. The in-app updater and changelog screens read releases from adrianaicastsigma-ai/Mobile-Studio instead of upstream.
+5. Version 1.2.0 (workspace crates in Cargo.toml/Cargo.lock and version_name/version_code in manifest.yaml).
+6. CI signing. The universal-apk job signs with this fork's own ANDROID_SIGNING_PEM repository secret; APK file names are mobile-studio-v1.2.0-*.
+7. README, fork notices, and issue-template links point at this repository.
 
 Everything else is unchanged upstream code.

@@ -1,4 +1,4 @@
-package com.rustudiofork.android;
+package com.mobilestudio.android;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -15,13 +15,13 @@ import android.util.Log;
 
 public class McpForegroundService extends Service {
     public static final String ACTION_START =
-            "com.rustudiofork.android.action.MCP_SERVER_START";
+            "com.mobilestudio.android.action.MCP_SERVER_START";
     public static final String ACTION_STOP =
-            "com.rustudiofork.android.action.MCP_SERVER_STOP";
+            "com.mobilestudio.android.action.MCP_SERVER_STOP";
 
     private static final String TAG = "RustudioMcp";
     private static final String CHANNEL_ID = "rustudio_mcp_server";
-    private static final String CHANNEL_NAME = "Rustudio MCP Server";
+    private static final String CHANNEL_NAME = "Mobile Studio MCP Server";
     private static final String CHANNEL_DESC = "MCP server running in background";
     private static final int NOTIFICATION_ID = 0x52534D43;
 

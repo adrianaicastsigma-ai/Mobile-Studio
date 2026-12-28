@@ -15,46 +15,46 @@ use egui::{Color32, CornerRadius, Stroke};
 // ------------------------------------------------------------------ Backwards-compatible dark constants
 
 /// Deep canvas / dock backdrop (#0F1117).
-pub const BG: Color32 = Color32::from_rgb(15, 17, 23);
+pub const BG: Color32 = Color32::from_rgb(10, 10, 12);
 /// Panel body surface (#181C26).
-pub const PANEL: Color32 = Color32::from_rgb(24, 28, 38);
+pub const PANEL: Color32 = Color32::from_rgb(19, 19, 22);
 /// Elevated inputs, dropdowns, and pills (#1F2432).
-pub const PANEL_ALT: Color32 = Color32::from_rgb(31, 36, 50);
+pub const PANEL_ALT: Color32 = Color32::from_rgb(26, 26, 31);
 /// Chrome, ribbon, and panel header surface (#161A23).
-pub const PANEL_DARK: Color32 = Color32::from_rgb(22, 26, 35);
+pub const PANEL_DARK: Color32 = Color32::from_rgb(16, 16, 19);
 /// Top menu bar and status bar surface (#12151E).
-pub const MENU_BAR: Color32 = Color32::from_rgb(18, 21, 30);
+pub const MENU_BAR: Color32 = Color32::from_rgb(13, 13, 16);
 /// Selected ribbon tab / toggled tool pill (#2C3345).
-pub const ACTIVE_TAB: Color32 = Color32::from_rgb(44, 51, 69);
+pub const ACTIVE_TAB: Color32 = Color32::from_rgb(43, 18, 24);
 /// Crisp subtle 1px borders and dividers (#2A303E).
-pub const DIVIDER: Color32 = Color32::from_rgb(42, 48, 62);
+pub const DIVIDER: Color32 = Color32::from_rgb(38, 38, 44);
 /// Primary readable text (#E9ECF5).
 pub const TEXT: Color32 = Color32::from_rgb(233, 236, 245);
 /// Muted secondary text (#8E96A8).
-pub const TEXT_DIM: Color32 = Color32::from_rgb(142, 150, 168);
+pub const TEXT_DIM: Color32 = Color32::from_rgb(154, 154, 164);
 /// Vibrant Studio accent blue (#1D63FF).
-pub const ACCENT: Color32 = Color32::from_rgb(29, 99, 255);
+pub const ACCENT: Color32 = Color32::from_rgb(225, 29, 46);
 /// Accent hover blue (#2563EB).
-pub const ACCENT_HOVER: Color32 = Color32::from_rgb(37, 99, 235);
+pub const ACCENT_HOVER: Color32 = Color32::from_rgb(255, 59, 74);
 /// Selection highlight blue (#2563EB).
-pub const SELECT: Color32 = Color32::from_rgb(37, 99, 235);
+pub const SELECT: Color32 = Color32::from_rgb(225, 29, 46);
 /// Selection background fill (#1D3566).
-pub const SELECT_BG: Color32 = Color32::from_rgb(29, 53, 102);
+pub const SELECT_BG: Color32 = Color32::from_rgb(74, 18, 27);
 /// Clean slate hover fill (#272E3E).
-pub const HOVER_BG: Color32 = Color32::from_rgb(39, 46, 62);
+pub const HOVER_BG: Color32 = Color32::from_rgb(33, 33, 39);
 /// 3D hover outline (Studio's "Hover Over Color").
-pub const HOVER_3D: Color32 = Color32::from_rgb(179, 230, 255);
+pub const HOVER_3D: Color32 = Color32::from_rgb(255, 201, 206);
 pub const WARN: Color32 = Color32::from_rgb(245, 194, 84);
 pub const ERROR: Color32 = Color32::from_rgb(239, 83, 80);
 
 /// Hero card background for update / modal cards (#191C24).
-pub const CARD_BG: Color32 = Color32::from_rgb(25, 28, 36);
+pub const CARD_BG: Color32 = Color32::from_rgb(21, 21, 24);
 /// Hero card subtle 1px border (#2A2F3D).
-pub const CARD_BORDER: Color32 = Color32::from_rgb(42, 47, 61);
+pub const CARD_BORDER: Color32 = Color32::from_rgb(38, 38, 44);
 /// Dark pill button background (#1A1F2B).
-pub const PILL_BG: Color32 = Color32::from_rgb(26, 31, 43);
+pub const PILL_BG: Color32 = Color32::from_rgb(26, 26, 31);
 /// Dark pill button hover background (#252C3C).
-pub const PILL_HOVER: Color32 = Color32::from_rgb(37, 44, 60);
+pub const PILL_HOVER: Color32 = Color32::from_rgb(36, 36, 42);
 
 // ------------------------------------------------------------------ ThemePalette
 
@@ -166,95 +166,94 @@ pub fn dark_palette() -> ThemePalette {
     ThemePalette {
         is_light: false,
 
-        // Core Surfaces
-        canvas: rgb(0x0F, 0x11, 0x17),
-        bar: rgb(0x12, 0x15, 0x1E),
-        chrome: rgb(0x14, 0x17, 0x20),
-        panel: rgb(0x18, 0x1C, 0x26),
-        panel_alt: rgb(0x1F, 0x24, 0x32),
-        card: rgb(0x19, 0x1C, 0x24),
-        card_hover: rgb(0x22, 0x28, 0x36),
-        input_bg: rgb(0x1F, 0x24, 0x32),
-        pill_bg: rgb(0x1F, 0x24, 0x32),
-        pill_hover: rgb(0x2A, 0x31, 0x44),
-        popup_bg: rgb(0x16, 0x1A, 0x24),
-        overlay_scrim: rgba(0x07, 0x09, 0x0E, 0xB4),
+        // Core Surfaces (near-black Mobile Studio surfaces)
+        canvas: rgb(0x0A, 0x0A, 0x0C),
+        bar: rgb(0x0D, 0x0D, 0x10),
+        chrome: rgb(0x10, 0x10, 0x13),
+        panel: rgb(0x13, 0x13, 0x16),
+        panel_alt: rgb(0x1A, 0x1A, 0x1F),
+        card: rgb(0x15, 0x15, 0x18),
+        card_hover: rgb(0x1E, 0x1E, 0x24),
+        input_bg: rgb(0x17, 0x17, 0x1B),
+        pill_bg: rgb(0x1A, 0x1A, 0x1F),
+        pill_hover: rgb(0x24, 0x24, 0x2A),
+        popup_bg: rgb(0x12, 0x12, 0x15),
+        overlay_scrim: rgba(0x04, 0x04, 0x05, 0xB4),
 
         // Borders & Dividers
-        border: rgb(0x2A, 0x30, 0x3E),
-        border_subtle: rgb(0x21, 0x26, 0x34),
-        border_strong: rgb(0x3D, 0x46, 0x5C),
-        divider: rgb(0x2A, 0x30, 0x3E),
+        border: rgb(0x26, 0x26, 0x2C),
+        border_subtle: rgb(0x1D, 0x1D, 0x22),
+        border_strong: rgb(0x3A, 0x3A, 0x42),
+        divider: rgb(0x26, 0x26, 0x2C),
 
         // Text
         text: rgb(0xE9, 0xEC, 0xF5),
-        text_muted: rgb(0x9A, 0xA3, 0xB8),
-        text_dim: rgb(0x6E, 0x77, 0x8C),
+        text_muted: rgb(0xA0, 0xA0, 0xAA),
+        text_dim: rgb(0x6E, 0x6E, 0x78),
         text_on_accent: rgb(0xFF, 0xFF, 0xFF),
 
-        // Accents & Semantic
-        accent: rgb(0x1D, 0x63, 0xFF),
-        accent_hover: rgb(0x33, 0x74, 0xFF),
-        accent_soft: rgba(0x1D, 0x63, 0xFF, 0x33),
-        accent_secondary: rgb(0x60, 0xA5, 0xFA),
+        // Accents & Semantic (red on black)
+        accent: rgb(0xE1, 0x1D, 0x2E),
+        accent_hover: rgb(0xFF, 0x3B, 0x4A),
+        accent_soft: rgba(0xE1, 0x1D, 0x2E, 0x33),
+        accent_secondary: rgb(0xFF, 0x8A, 0x93),
         success: rgb(0x34, 0xD3, 0x99),
         warning: rgb(0xF5, 0xC2, 0x54),
-        danger: rgb(0xEF, 0x53, 0x50),
-        info: rgb(0x38, 0xBD, 0xF8),
+        danger: rgb(0xFF, 0x4D, 0x55),
+        info: rgb(0xFF, 0x8A, 0x93),
 
         // Selection & Tabs
-        selection: rgb(0x1D, 0x35, 0x66),
+        selection: rgb(0x4A, 0x12, 0x1B),
         selection_text: rgb(0xFF, 0xFF, 0xFF),
-        tab_active: rgb(0x2C, 0x33, 0x45),
-        tab_inactive: rgb(0x14, 0x17, 0x20),
-        tab_hover: rgb(0x27, 0x2E, 0x3E),
-        hover: rgb(0x27, 0x2E, 0x3E),
+        tab_active: rgb(0x2B, 0x12, 0x18),
+        tab_inactive: rgb(0x10, 0x10, 0x13),
+        tab_hover: rgb(0x1F, 0x1F, 0x25),
+        hover: rgb(0x1F, 0x1F, 0x25),
 
         // Scrollbars & Controls
-        scrollbar_bg: rgb(0x12, 0x15, 0x1E),
-        scrollbar_thumb: rgb(0x38, 0x41, 0x55),
-        checkbox_bg: rgb(0x1F, 0x24, 0x32),
-        slider_track: rgb(0x27, 0x2E, 0x3E),
-        slider_fill: rgb(0x1D, 0x63, 0xFF),
+        scrollbar_bg: rgb(0x0D, 0x0D, 0x10),
+        scrollbar_thumb: rgb(0x3A, 0x3A, 0x42),
+        checkbox_bg: rgb(0x1A, 0x1A, 0x1F),
+        slider_track: rgb(0x24, 0x24, 0x2A),
+        slider_fill: rgb(0xE1, 0x1D, 0x2E),
 
         // Specialized Panels
-        start_sidebar: rgb(0x14, 0x17, 0x20),
-        start_canvas: rgb(0x0F, 0x11, 0x17),
-        start_card: rgb(0x19, 0x1C, 0x24),
-        start_card_hover: rgb(0x22, 0x28, 0x36),
+        start_sidebar: rgb(0x10, 0x10, 0x13),
+        start_canvas: rgb(0x0A, 0x0A, 0x0C),
+        start_card: rgb(0x15, 0x15, 0x18),
+        start_card_hover: rgb(0x1E, 0x1E, 0x24),
 
-        explorer_row_alt: rgb(0x1B, 0x20, 0x2C),
-        explorer_selected: rgb(0x1D, 0x35, 0x66),
+        explorer_row_alt: rgb(0x16, 0x16, 0x1A),
+        explorer_selected: rgb(0x4A, 0x12, 0x1B),
 
-        output_info: rgb(0x60, 0xA5, 0xFA),
+        output_info: rgb(0xFF, 0x8A, 0x93),
         output_warn: rgb(0xF5, 0xC2, 0x54),
-        output_error: rgb(0xEF, 0x53, 0x50),
+        output_error: rgb(0xFF, 0x52, 0x52),
         output_print: rgb(0xE9, 0xEC, 0xF5),
 
-        anim_bg: rgb(0x12, 0x15, 0x1E),
-        anim_header: rgb(0x16, 0x1A, 0x24),
-        anim_track_even: rgb(0x18, 0x1C, 0x26),
-        anim_track_odd: rgb(0x15, 0x19, 0x22),
-        anim_playhead: rgb(0x3B, 0x82, 0xF6),
-        anim_keyframe: rgb(0x93, 0xC5, 0xFD),
+        anim_bg: rgb(0x0D, 0x0D, 0x10),
+        anim_header: rgb(0x12, 0x12, 0x15),
+        anim_track_even: rgb(0x13, 0x13, 0x16),
+        anim_track_odd: rgb(0x10, 0x10, 0x13),
+        anim_playhead: rgb(0xE1, 0x1D, 0x2E),
+        anim_keyframe: rgb(0xFF, 0xB3, 0xB8),
         anim_keyframe_selected: rgb(0xF5, 0xC2, 0x54),
-        anim_accent: rgb(0x1D, 0x63, 0xFF),
-        anim_event: rgb(0xA7, 0x8B, 0xFA),
+        anim_accent: rgb(0xE1, 0x1D, 0x2E),
+        anim_event: rgb(0xFF, 0x6B, 0x75),
 
-        script_bg: rgb(0x12, 0x15, 0x1D),
-        script_gutter: rgb(0x16, 0x1A, 0x24),
-        script_line_highlight: rgba(0x2A, 0x34, 0x4D, 0x80),
+        script_bg: rgb(0x0E, 0x0E, 0x11),
+        script_gutter: rgb(0x12, 0x12, 0x15),
+        script_line_highlight: rgba(0x2A, 0x10, 0x14, 0x80),
 
-        status_bar: rgb(0x12, 0x15, 0x1E),
+        status_bar: rgb(0x0D, 0x0D, 0x10),
         status_playing: rgb(0x16, 0x65, 0x34),
 
-        joystick_bg: rgb(0x12, 0x16, 0x1E),
-        joystick_ring: rgb(0xEB, 0xF2, 0xFF),
-        joystick_knob: rgb(0xE6, 0xEE, 0xFA),
-        joystick_accent: rgb(0x6E, 0xBE, 0xFF),
+        joystick_bg: rgb(0x0D, 0x0D, 0x10),
+        joystick_ring: rgb(0xFF, 0xEA, 0xEC),
+        joystick_knob: rgb(0xFF, 0xF2, 0xF3),
+        joystick_accent: rgb(0xFF, 0x5A, 0x66),
     }
 }
-
 /// Built-in Rosé Pine (Dark) theme (`rose-pine`, ported from upstream #108).
 pub fn rose_pine_palette() -> ThemePalette {
     ThemePalette {

@@ -62,9 +62,9 @@ jobs:
           D8="$ANDROID_HOME/build-tools/35.0.0/d8"
           mkdir -p /tmp/java-check /tmp/dex-check
           javac --release 11 -Xlint:deprecation -classpath "$ANDROID_JAR" -d /tmp/java-check \
-            crates/rustudio-android/java/com/rustudiofork/android/*.java
+            crates/rustudio-android/java/com/mobilestudio/android/*.java
           "$D8" --min-api 26 --lib "$ANDROID_JAR" --output /tmp/dex-check \
-            /tmp/java-check/com/rustudiofork/android/*.class
+            /tmp/java-check/com/mobilestudio/android/*.class
           ls -lh /tmp/dex-check/classes.dex
 
       - name: Set up Rust
@@ -147,9 +147,9 @@ jobs:
           D8="$ANDROID_HOME/build-tools/35.0.0/d8"
           mkdir -p /tmp/java-classes /tmp/dex-out
           javac --release 11 -classpath "$ANDROID_JAR" -d /tmp/java-classes \
-            crates/rustudio-android/java/com/rustudiofork/android/*.java
+            crates/rustudio-android/java/com/mobilestudio/android/*.java
           "$D8" --min-api 26 --lib "$ANDROID_JAR" --output /tmp/dex-out \
-            /tmp/java-classes/com/rustudiofork/android/*.class
+            /tmp/java-classes/com/mobilestudio/android/*.class
           cp /tmp/dex-out/classes.dex crates/rustudio-android/classes.dex
 
       - name: Build release APK for ${{ matrix.arch }}
@@ -264,9 +264,9 @@ jobs:
           D8="$ANDROID_HOME/build-tools/35.0.0/d8"
           mkdir -p /tmp/java-classes /tmp/dex-out dist/dex
           javac --release 11 -classpath "$ANDROID_JAR" -d /tmp/java-classes \
-            crates/rustudio-android/java/com/rustudiofork/android/*.java
+            crates/rustudio-android/java/com/mobilestudio/android/*.java
           "$D8" --min-api 26 --lib "$ANDROID_JAR" --output /tmp/dex-out \
-            /tmp/java-classes/com/rustudiofork/android/*.class
+            /tmp/java-classes/com/mobilestudio/android/*.class
           cp /tmp/dex-out/classes*.dex dist/dex/
           ls -lh dist/dex/
 
@@ -303,12 +303,12 @@ jobs:
           if app_el is not None:
               app_el.attrib[f"{{{ANDROID_NS}}}extractNativeLibs"] = "false"
               # Register RustudioDocumentsProvider (Android SAF storage roots)
-              provider_cls = "com.rustudiofork.android.RustudioDocumentsProvider"
+              provider_cls = "com.mobilestudio.android.RustudioDocumentsProvider"
               existing = [p for p in app_el.findall("provider") if p.attrib.get(a_name) == provider_cls]
               if not existing:
                   provider_el = ET.SubElement(app_el, "provider", {
                       a_name: provider_cls,
-                      f"{{{ANDROID_NS}}}authorities": "com.rustudiofork.android.documents",
+                      f"{{{ANDROID_NS}}}authorities": "com.mobilestudio.android.documents",
                       f"{{{ANDROID_NS}}}exported": "true",
                       f"{{{ANDROID_NS}}}grantUriPermissions": "true",
                       f"{{{ANDROID_NS}}}permission": "android.permission.MANAGE_DOCUMENTS",
@@ -317,7 +317,7 @@ jobs:
                   ET.SubElement(if_el, "action", {a_name: "android.content.action.DOCUMENTS_PROVIDER"})
 
               # 2. Register McpForegroundService (keeps MCP bridge alive in background)
-              mcp_service_cls = "com.rustudiofork.android.McpForegroundService"
+              mcp_service_cls = "com.mobilestudio.android.McpForegroundService"
               existing_mcp_svc = [s for s in app_el.findall("service") if s.attrib.get(a_name) == mcp_service_cls]
               if not existing_mcp_svc:
                   ET.SubElement(app_el, "service", {
@@ -406,7 +406,7 @@ jobs:
           with zipfile.ZipFile(merged_apk, "r") as zin:
               entries = [(info, zin.read(info.filename)) for info in zin.infolist()]
           for abi in abis:
-              dst = out_dir / f"rustudio-v{ver}-{abi}-unsigned.apk"
+              dst = out_dir / f"mobile-studio-v{ver}-{abi}-unsigned.apk"
               prefix = f"lib/{abi}/"
               with zipfile.ZipFile(dst, "w") as zout:
                   for info, data in entries:
@@ -455,18 +455,18 @@ jobs:
             ls -lh "$signed_apk"
           }
 
-          align_and_sign "$MERGED" "dist/out/rustudio-v${VER}-universal-release.apk"
+          align_and_sign "$MERGED" "dist/out/mobile-studio-v${VER}-universal-release.apk"
           for abi in arm64-v8a armeabi-v7a x86_64 x86; do
-            align_and_sign "dist/out/rustudio-v${VER}-${abi}-unsigned.apk" "dist/out/rustudio-v${VER}-${abi}-release.apk"
+            align_and_sign "dist/out/mobile-studio-v${VER}-${abi}-unsigned.apk" "dist/out/mobile-studio-v${VER}-${abi}-release.apk"
           done
 
           rm -f /tmp/signing.pem /tmp/signing.p12 /tmp/ci-test.jks
 
           # Verify all 5 APKs (universal + 4 per-ABI) are signed with the exact same key
-          UNI_CERT=$("$APKSIGNER" verify --print-certs "dist/out/rustudio-v${VER}-universal-release.apk" | grep "Signer #1 certificate SHA-256 digest:")
+          UNI_CERT=$("$APKSIGNER" verify --print-certs "dist/out/mobile-studio-v${VER}-universal-release.apk" | grep "Signer #1 certificate SHA-256 digest:")
           echo "Universal cert: $UNI_CERT"
           for abi in arm64-v8a armeabi-v7a x86_64 x86; do
-            ABI_CERT=$("$APKSIGNER" verify --print-certs "dist/out/rustudio-v${VER}-${abi}-release.apk" | grep "Signer #1 certificate SHA-256 digest:")
+            ABI_CERT=$("$APKSIGNER" verify --print-certs "dist/out/mobile-studio-v${VER}-${abi}-release.apk" | grep "Signer #1 certificate SHA-256 digest:")
             if [ "$ABI_CERT" != "$UNI_CERT" ]; then
               echo "::error::Signing key mismatch on ${abi} APK ($ABI_CERT != $UNI_CERT)"
               exit 1
@@ -474,7 +474,7 @@ jobs:
           done
           echo "VERIFIED: All 5 APKs share the identical release signing certificate"
 
-          (cd dist/out && sha256sum rustudio-v${VER}-*-release.apk > SHA256SUMS-android.txt && cat SHA256SUMS-android.txt)
+          (cd dist/out && sha256sum mobile-studio-v${VER}-*-release.apk > SHA256SUMS-android.txt && cat SHA256SUMS-android.txt)
           rm -rf "$ARM64" "$X64" "dist/dex"
 
       - name: Verify All 5 Signed APKs (universal + 4 per-ABI)
@@ -485,11 +485,11 @@ jobs:
           out_dir = pathlib.Path(sys.argv[1])
           ver = sys.argv[2]
           expected = {
-              f"rustudio-v{ver}-universal-release.apk": ("arm64-v8a", "armeabi-v7a", "x86_64", "x86"),
-              f"rustudio-v{ver}-arm64-v8a-release.apk": ("arm64-v8a",),
-              f"rustudio-v{ver}-armeabi-v7a-release.apk": ("armeabi-v7a",),
-              f"rustudio-v{ver}-x86_64-release.apk": ("x86_64",),
-              f"rustudio-v{ver}-x86-release.apk": ("x86",),
+              f"mobile-studio-v{ver}-universal-release.apk": ("arm64-v8a", "armeabi-v7a", "x86_64", "x86"),
+              f"mobile-studio-v{ver}-arm64-v8a-release.apk": ("arm64-v8a",),
+              f"mobile-studio-v{ver}-armeabi-v7a-release.apk": ("armeabi-v7a",),
+              f"mobile-studio-v{ver}-x86_64-release.apk": ("x86_64",),
+              f"mobile-studio-v{ver}-x86-release.apk": ("x86",),
           }
           for fname, req_abis in expected.items():
               apk = out_dir / fname
@@ -516,13 +516,13 @@ jobs:
                   print("VERIFIED APK:", fname, "libs:", sos)
           PY
           AAPT2="$ANDROID_HOME/build-tools/35.0.0/aapt2"
-          MANIFEST_DUMP=$("$AAPT2" dump xmltree "dist/out/rustudio-v${VER}-universal-release.apk" --file AndroidManifest.xml)
+          MANIFEST_DUMP=$("$AAPT2" dump xmltree "dist/out/mobile-studio-v${VER}-universal-release.apk" --file AndroidManifest.xml)
           for needle in \
-            "com.rustudiofork.android.RustudioDocumentsProvider" \
-            "com.rustudiofork.android.documents" \
+            "com.mobilestudio.android.RustudioDocumentsProvider" \
+            "com.mobilestudio.android.documents" \
             "android.permission.MANAGE_DOCUMENTS" \
             "android.content.action.DOCUMENTS_PROVIDER" \
-            "com.rustudiofork.android.McpForegroundService" \
+            "com.mobilestudio.android.McpForegroundService" \
             "android.permission.POST_NOTIFICATIONS" \
             "android.permission.FOREGROUND_SERVICE" \
             "android.permission.FOREGROUND_SERVICE_DATA_SYNC" \
@@ -535,8 +535,8 @@ jobs:
       - name: Upload Signed APK (arm64-v8a)
         uses: actions/upload-artifact@v4
         with:
-          name: rustudio-v${{ steps.pack.outputs.version }}-arm64-v8a-release
-          path: dist/out/rustudio-v${{ steps.pack.outputs.version }}-arm64-v8a-release.apk
+          name: mobile-studio-v${{ steps.pack.outputs.version }}-arm64-v8a-release
+          path: dist/out/mobile-studio-v${{ steps.pack.outputs.version }}-arm64-v8a-release.apk
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -544,8 +544,8 @@ jobs:
       - name: Upload Signed APK (armeabi-v7a)
         uses: actions/upload-artifact@v4
         with:
-          name: rustudio-v${{ steps.pack.outputs.version }}-armeabi-v7a-release
-          path: dist/out/rustudio-v${{ steps.pack.outputs.version }}-armeabi-v7a-release.apk
+          name: mobile-studio-v${{ steps.pack.outputs.version }}-armeabi-v7a-release
+          path: dist/out/mobile-studio-v${{ steps.pack.outputs.version }}-armeabi-v7a-release.apk
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -553,8 +553,8 @@ jobs:
       - name: Upload Signed APK (x86_64)
         uses: actions/upload-artifact@v4
         with:
-          name: rustudio-v${{ steps.pack.outputs.version }}-x86_64-release
-          path: dist/out/rustudio-v${{ steps.pack.outputs.version }}-x86_64-release.apk
+          name: mobile-studio-v${{ steps.pack.outputs.version }}-x86_64-release
+          path: dist/out/mobile-studio-v${{ steps.pack.outputs.version }}-x86_64-release.apk
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -562,8 +562,8 @@ jobs:
       - name: Upload Signed APK (x86)
         uses: actions/upload-artifact@v4
         with:
-          name: rustudio-v${{ steps.pack.outputs.version }}-x86-release
-          path: dist/out/rustudio-v${{ steps.pack.outputs.version }}-x86-release.apk
+          name: mobile-studio-v${{ steps.pack.outputs.version }}-x86-release
+          path: dist/out/mobile-studio-v${{ steps.pack.outputs.version }}-x86-release.apk
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -571,8 +571,8 @@ jobs:
       - name: Upload Signed APK (universal)
         uses: actions/upload-artifact@v4
         with:
-          name: rustudio-v${{ steps.pack.outputs.version }}-universal-release
-          path: dist/out/rustudio-v${{ steps.pack.outputs.version }}-universal-release.apk
+          name: mobile-studio-v${{ steps.pack.outputs.version }}-universal-release
+          path: dist/out/mobile-studio-v${{ steps.pack.outputs.version }}-universal-release.apk
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -580,7 +580,7 @@ jobs:
       - name: Upload Android SHA256SUMS
         uses: actions/upload-artifact@v4
         with:
-          name: rustudio-v${{ steps.pack.outputs.version }}-android-sha256sums
+          name: mobile-studio-v${{ steps.pack.outputs.version }}-android-sha256sums
           path: dist/out/SHA256SUMS-android.txt
           if-no-files-found: error
           retention-days: 14
@@ -602,7 +602,7 @@ jobs:
       - name: Download Signed Release APKs and SHA256SUMS
         uses: actions/download-artifact@v4
         with:
-          pattern: rustudio-v${{ steps.ver.outputs.version }}-*
+          pattern: mobile-studio-v${{ steps.ver.outputs.version }}-*
           merge-multiple: true
           path: dist
       - name: Upload APKs and SHA256SUMS to GitHub Release
@@ -612,11 +612,11 @@ jobs:
           set -euo pipefail
           TAG="${GITHUB_REF_NAME}"
           shopt -s nullglob
-          FILES=(dist/rustudio-v${{ steps.ver.outputs.version }}-*-release.apk dist/SHA256SUMS-android.txt)
+          FILES=(dist/mobile-studio-v${{ steps.ver.outputs.version }}-*-release.apk dist/SHA256SUMS-android.txt)
           test "${#FILES[@]}" -eq 6 || { echo "ERROR: expected 5 APKs + SHA256SUMS-android.txt, got ${#FILES[@]}"; ls -la dist; exit 1; }
           (cd dist && sha256sum -c SHA256SUMS-android.txt)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --title "Rustudio $TAG" --generate-notes
+            gh release create "$TAG" "${FILES[@]}" --title "Mobile Studio $TAG" --generate-notes
           fi
