@@ -47,7 +47,7 @@ fn create_session() -> io::Result<Session> {
         let name = entry.file_name();
         if name
             .to_str()
-            .is_some_and(|s| s.starts_with("rustudio-") && s.ends_with(".log"))
+            .is_some_and(|s| (s.starts_with("rustudio-") || s.starts_with("mobile-studio-")) && s.ends_with(".log"))
             && entry
                 .metadata()
                 .and_then(|m| m.modified())
@@ -60,7 +60,7 @@ fn create_session() -> io::Result<Session> {
     }
 
     let stamp = chrono::Utc::now().format("%Y%m%d-%H%M%S-%3f");
-    let path = dir.join(format!("rustudio-{stamp}-{}.log", std::process::id()));
+    let path = dir.join(format!("mobile-studio-{stamp}-{}.log", std::process::id()));
     let mut options = OpenOptions::new();
     options.write(true).create_new(true);
     #[cfg(unix)]

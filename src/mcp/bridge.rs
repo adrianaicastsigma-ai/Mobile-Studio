@@ -65,7 +65,7 @@ impl Bridge {
                 .find(|v| v["pid"].as_u64() == Some(pid))
                 .ok_or_else(|| format!("Mobile Studio pid {pid} has no MCP on (closed, or MCP turned off); rustudio_windows lists the others"));
         }
-        list.into_iter().next().ok_or_else(|| "No rustudio window has MCP on. Open rustudio and turn MCP on (the MCP button in the top bar, beside Collaborate).".into())
+        list.into_iter().next().ok_or_else(|| "No Mobile Studio window has MCP on. Open Mobile Studio and turn MCP on (the MCP button in the top bar, beside Collaborate).".into())
     }
 
     fn call(&mut self, name: &str, args: &J) -> J {
@@ -89,7 +89,7 @@ impl Bridge {
                         self.pid = Some(p);
                         text(format!("Using rustudio pid {p}"), false)
                     }
-                    Some(p) => text(format!("No rustudio window with pid {p} has MCP on"), true),
+                    Some(p) => text(format!("No Mobile Studio window with pid {p} has MCP on"), true),
                 }
             }
             _ => {
@@ -187,7 +187,7 @@ mod tests {
         assert!(names.contains(&"run_luau") && names.contains(&"rustudio_windows"));
         let call = b.handle(&json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": { "name": "get_tree" } })).unwrap();
         assert_eq!(call["result"]["isError"], true);
-        assert!(call["result"]["content"][0]["text"].as_str().unwrap().contains("No rustudio window has MCP on"));
+        assert!(call["result"]["content"][0]["text"].as_str().unwrap().contains("No Mobile Studio window has MCP on"));
         assert!(b.handle(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" })).is_none());
     }
 }

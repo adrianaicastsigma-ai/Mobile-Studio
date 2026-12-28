@@ -4964,7 +4964,7 @@ fn square_boundary_source_inventory() {
 #[test]
 #[ignore = "explicit CPU production Village coverage export"]
 fn village_coverage_export() {
- let path="/home/user/.cache/rustudio/templates/520390648/v63.rbxl";
+ let path="/home/user/.cache/mobile-studio/templates/520390648/v63.rbxl";
  let dom=rbx_binary::from_reader(std::fs::File::open(path).unwrap()).unwrap();
  let v=Voxels::from_dom(&dom).unwrap().unwrap();
  let terrain=dom.root().children().iter().filter_map(|r|dom.get_by_ref(*r)).find(|i|i.class=="Workspace").unwrap().children().iter().filter_map(|r|dom.get_by_ref(*r)).find(|i|i.class=="Terrain").unwrap();

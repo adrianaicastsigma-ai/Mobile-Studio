@@ -1,9 +1,9 @@
 //! The person's own take on "Open a Template": Roblox templates they hid,
 //! templates they added from local place files, and the order of them all.
 //!
-//! Kept in `~/.config/rustudio/templates.json`. An added template's place
+//! Kept in `~/.config/mobile-studio/templates.json`. An added template's place
 //! file (and its thumbnail, if one was set) is copied into
-//! `~/.local/share/rustudio/templates/`, so moving or editing the original
+//! `~/.local/share/mobile-studio/templates/`, so moving or editing the original
 //! afterwards doesn't change the template.
 
 use std::path::{Path, PathBuf};

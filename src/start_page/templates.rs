@@ -12,7 +12,7 @@
 //! rustudio does the same: the list and icons come from Roblox when it can
 //! reach it (else the list measured on 2026-11-11, below); a template's
 //! place is downloaded with the session and kept in
-//! `~/.cache/rustudio/templates`, else read from that cache or the place
+//! `~/.cache/mobile-studio/templates`, else read from that cache or the place
 //! cache, else, for Baseplate, Classic Baseplate and Flat Terrain, built
 //! from `builtin.rs`: Studio's DataModel after opening each template,
 //! property for property.
@@ -189,7 +189,7 @@ pub enum Source {
     BuiltIn,
 }
 
-/// `~/.cache/rustudio/templates/<placeId>/v<N>.rbxl` (RUSTUDIO_CACHE_DIR
+/// `~/.cache/mobile-studio/templates/<placeId>/v<N>.rbxl` (RUSTUDIO_CACHE_DIR
 /// moves it with the place cache).
 pub fn cache_dir() -> PathBuf {
     let places = rustudio_account::cloud::PlaceCache::default().root;

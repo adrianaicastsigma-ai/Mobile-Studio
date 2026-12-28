@@ -1721,7 +1721,7 @@ impl SelfTest {
                 let [meshes, textured, decals, clothed] = ed.game.draw_stats;
                 let ok = meshes >= 1 && textured >= 2 && decals >= 1 && clothed >= 1;
                 self.m3.asset_notes.push(format!(
-                    "from the asset cache (rbxassetid → ~/.cache/rustudio layout): {meshes} mesh drawn, {textured} textured parts (MeshPart TextureID + Shirt on a Torso), {decals} decal quad, {clothed} clothed body part"
+                    "from the asset cache (rbxassetid → ~/.cache/mobile-studio layout): {meshes} mesh drawn, {textured} textured parts (MeshPart TextureID + Shirt on a Torso), {decals} decal quad, {clothed} clothed body part"
                 ));
                 self.steps.push(Step {
                     step: "assets",

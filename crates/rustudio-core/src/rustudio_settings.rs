@@ -1,4 +1,4 @@
-//! rustudio's own options (File > Studio Settings > "rustudio" page): the
+//! Mobile Studio's own options (File > Studio Settings > "mobile studio" page): the
 //! behaviours that were only reachable through `RUSTUDIO_*` environment
 //! variables. Roblox Studio's settings stay in src/studio_settings.rs; these
 //! are rustudio's additions and live in their own file,
@@ -100,13 +100,13 @@ pub enum ToolImpl {
 impl ToolImpl {
     pub fn id(self) -> &'static str {
         match self {
-            ToolImpl::Rustudio => "rustudio",
+            ToolImpl::Rustudio => "mobile-studio",
             ToolImpl::Roblox => "roblox",
         }
     }
 }
 
-pub const TOOL_IMPLS: &[(&str, &str)] = &[("rustudio", "rustudio's"), ("roblox", "Roblox's")];
+pub const TOOL_IMPLS: &[(&str, &str)] = &[("mobile-studio", "Mobile Studio's"), ("roblox", "Roblox's")];
 
 /// Duplicated Studio tools that can use either rustudio's native
 /// implementation or Roblox's built-in plugin when built-in plugins are on.
@@ -1115,14 +1115,14 @@ pub fn resolve_tool_impl(env: Option<&str>, saved: Option<&Value>) -> ToolImpl {
             {
                 ToolImpl::Roblox
             } else if v.is_empty()
-                || v.eq_ignore_ascii_case("rustudio")
+                || v.eq_ignore_ascii_case("rustudio") || v.eq_ignore_ascii_case("mobile-studio")
                 || v.eq_ignore_ascii_case("native")
                 || v == "0"
                 || v.eq_ignore_ascii_case("false")
             {
                 ToolImpl::Rustudio
             } else {
-                eprintln!("Mobile Studio: unknown tool choice {v:?} (rustudio|roblox), using rustudio");
+                eprintln!("Mobile Studio: unknown tool choice {v:?} (mobile-studio|rustudio|roblox), using Mobile Studio");
                 ToolImpl::Rustudio
             }
         }
