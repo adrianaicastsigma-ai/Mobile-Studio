@@ -7,6 +7,13 @@ use proc_macro2::{Delimiter, TokenStream, TokenTree};
 use skrifa::MetadataProvider;
 
 fn collect(tokens: TokenStream, path: &Path, glyphs: &mut BTreeMap<char, BTreeSet<String>>) {
+    fn has_ident(tokens: TokenStream, name: &str) -> bool {
+        tokens.into_iter().any(|t| match t {
+            TokenTree::Ident(id) => id == name,
+            TokenTree::Group(g) => has_ident(g.stream(), name),
+            _ => false,
+        })
+    }
     let mut iter = tokens.into_iter().peekable();
     let mut skip_brace = false;
     while let Some(token) = iter.next() {
@@ -17,7 +24,7 @@ fn collect(tokens: TokenStream, path: &Path, glyphs: &mut BTreeMap<char, BTreeSe
                     Some(TokenTree::Group(g)) if g.delimiter() == Delimiter::Bracket => {
                         let inner: Vec<TokenTree> = g.stream().into_iter().collect();
                         let is_cfg = matches!(inner.first(), Some(TokenTree::Ident(id)) if id == "cfg");
-                        let has_test = inner.iter().any(|t| matches!(t, TokenTree::Ident(id) if id == "test"));
+                        let has_test = has_ident(g.stream(), "test");
                         is_cfg && has_test
                     }
                     _ => false,

@@ -769,13 +769,10 @@ impl Touch {
         if let Some(j) = self.zones.jump {
             let fill = if self.jump.is_some() { lit } else { dim };
             painter.rect(j, j.width() * 0.5, fill, edge, StrokeKind::Inside);
-            painter.text(
-                j.center(),
-                egui::Align2::CENTER_CENTER,
-                "⤒",
-                egui::FontId::proportional(26.0),
-                Color32::from_rgba_unmultiplied(255, 255, 255, 190),
-            );
+            if let Some((ch, fam)) = rustudio_engine::ti::glyph("arrow-big-up") {
+                let mut buf = [0u8; 4];
+                painter.text(j.center(), egui::Align2::CENTER_CENTER, ch.encode_utf8(&mut buf), egui::FontId::new(26.0, fam), Color32::from_rgba_unmultiplied(255, 255, 255, 190));
+            }
         }
         if let Some(s) = self.stick {
             painter.circle(s.center, STICK_RADIUS, dim, edge);

@@ -1424,7 +1424,10 @@ Use System Picker or copy files into this folder.".to_string()
                         StrokeKind::Inside,
                     );
                     if is_checked {
-                        ui.painter().text(cb.center(), Align2::CENTER_CENTER, "✓", FontId::proportional(11.0), sp.text_on_accent);
+                        if let Some((ch, fam)) = rustudio_engine::ti::glyph("check") {
+                            let mut buf = [0u8; 4];
+                            ui.painter().text(cb.center(), Align2::CENTER_CENTER, ch.encode_utf8(&mut buf), FontId::new(11.0, fam), sp.text_on_accent);
+                        }
                     }
                     x += 24.0;
                 }
@@ -1602,13 +1605,10 @@ Use System Picker or copy files into this folder.".to_string()
                                         Vec2::splat(16.0),
                                     );
                                     ui.painter().rect_filled(check_r, 8.0, sp.accent);
-                                    ui.painter().text(
-                                        check_r.center(),
-                                        Align2::CENTER_CENTER,
-                                        "✓",
-                                        FontId::proportional(10.5),
-                                        sp.text_on_accent,
-                                    );
+                                    if let Some((ch, fam)) = rustudio_engine::ti::glyph("check") {
+                                        let mut buf = [0u8; 4];
+                                        ui.painter().text(check_r.center(), Align2::CENTER_CENTER, ch.encode_utf8(&mut buf), FontId::new(10.5, fam), sp.text_on_accent);
+                                    }
                                 }
 
                                 let label_clip = Rect::from_min_max(

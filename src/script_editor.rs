@@ -1864,7 +1864,14 @@ impl Editor {
                 ui.spacing_mut().button_padding = egui::vec2(12.0, 6.0);
                 let btn_h = if cfg!(target_os = "android") { 34.0 } else { 26.0 };
                 let max_btn = if is_maximized {
-                    egui::Button::new(RichText::new("⤡ Exit").size(13.0).strong().color(pal.text_on_accent))
+                    egui::Button::new({
+                        let (ch, fam) = rustudio_engine::ti::glyph("arrow-down-right").expect("arrow-down-right tabler icon");
+                        let mut buf = [0u8; 4];
+                        let mut job = egui::text::LayoutJob::default();
+                        job.append(ch.encode_utf8(&mut buf), 0.0, egui::TextFormat { font_id: egui::FontId::new(13.0, fam), color: pal.text_on_accent, valign: egui::Align::Center, ..Default::default() });
+                        job.append(" Exit", 0.0, egui::TextFormat { font_id: egui::FontId::proportional(13.0), color: pal.text_on_accent, valign: egui::Align::Center, ..Default::default() });
+                        egui::WidgetText::LayoutJob(std::sync::Arc::new(job))
+                    })
                         .fill(pal.accent)
                         .min_size(egui::vec2(72.0, btn_h))
                 } else {
@@ -2187,7 +2194,7 @@ impl Editor {
                         {
                             jump_delta = Some(1);
                         }
-                        if ui.small_button("✕").on_hover_text("Close (Esc)").clicked() {
+                        if ui.small_button(rustudio_engine::ti::text("x", 12.0)).on_hover_text("Close (Esc)").clicked() {
                             close_find = true;
                         }
                     });
@@ -2355,7 +2362,7 @@ impl Editor {
                         if ui.small_button("Go").clicked() {
                             commit_goto = true;
                         }
-                        if ui.small_button("✕").on_hover_text("Close (Esc)").clicked() {
+                        if ui.small_button(rustudio_engine::ti::text("x", 12.0)).on_hover_text("Close (Esc)").clicked() {
                             close_goto = true;
                         }
                     });

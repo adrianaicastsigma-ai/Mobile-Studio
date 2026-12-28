@@ -282,10 +282,11 @@ impl Editor {
             font(&ctx, 20.0, Weight::Bold),
             pal.text,
         );
+        crate::ti::paint(&clip, Rect::from_min_size(Pos2::new(x0 + 2.0, top + 231.0 - 8.0), Vec2::splat(16.0)), "hexagon", pal.text_muted);
         clip.text(
-            Pos2::new(x0 + 2.0, top + 231.0),
+            Pos2::new(x0 + 22.0, top + 231.0),
             egui::Align2::LEFT_CENTER,
-            format!("\u{23E3}{}", view.robux),
+            format!("{}", view.robux),
             font(&ctx, 16.0, Weight::Regular),
             pal.text_muted,
         );
@@ -304,11 +305,12 @@ impl Editor {
                     pal.text,
                 );
                 let p = match price {
-                    Some(p) => format!("\u{23E3}{p}"),
+                    Some(p) => format!("{p}"),
                     None => "Off sale".to_string(),
                 };
+                if price.is_some() { crate::ti::paint(&clip, Rect::from_min_size(Pos2::new(r.left() + 16.0, r.center().y + 12.0 - 7.0), Vec2::splat(14.0)), "hexagon", pal.text_muted); }
                 clip.text(
-                    Pos2::new(r.left() + 16.0, r.center().y + 12.0),
+                    Pos2::new(r.left() + 16.0 + if price.is_some() { 18.0 } else { 0.0 }, r.center().y + 12.0),
                     egui::Align2::LEFT_CENTER,
                     p,
                     font(&ctx, 14.0, Weight::Regular),

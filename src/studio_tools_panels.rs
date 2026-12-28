@@ -3079,11 +3079,11 @@ impl Editor {
                                             && ui.input(|i| i.key_pressed(egui::Key::Enter));
                                         let esc = r.lost_focus()
                                             && ui.input(|i| i.key_pressed(egui::Key::Escape));
-                                        if enter || ui.small_button("✓").clicked() {
+                                        if enter || ui.small_button(rustudio_engine::ti::text("check", 12.0)).clicked() {
                                             commit_rename =
                                                 Some((row_name.clone(), draft.trim().to_string()));
                                         }
-                                        if esc || ui.small_button("✕").clicked() {
+                                        if esc || ui.small_button(rustudio_engine::ti::text("x", 12.0)).clicked() {
                                             cancel_rename = true;
                                         }
                                     }
@@ -3094,14 +3094,14 @@ impl Editor {
                                     }
                                     if !is_default && !playing {
                                         if ui
-                                            .small_button("✎")
+                                            .small_button(rustudio_engine::ti::text("pencil", 12.0))
                                             .on_hover_text("Rename group")
                                             .clicked()
                                         {
                                             start_rename = Some(row_name.clone());
                                         }
                                         if ui
-                                            .small_button("✕")
+                                            .small_button(rustudio_engine::ti::text("x", 12.0))
                                             .on_hover_text("Delete group")
                                             .clicked()
                                         {

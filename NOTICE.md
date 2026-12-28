@@ -18,8 +18,8 @@ GPL-3.0-only (see LICENSE; LICENSE-MIT is retained from upstream). Copyright in 
 3. Potato-device defaults. The Android automatic graphics quality now starts at level 1 (src/mech.rs QUALITY_DEFAULT_PHONE) instead of level 3, so low-end devices begin at the lowest quality and Automatic raises it only when the device can take it.
 4. In-app naming. Every user-visible name inside the app now reads Mobile Studio: menu bar and start page wordmarks, window titles, settings page name (rustudio kept as a hidden alias), dialogs, clipboard messages and log prefixes, file picker roots and default folder/file names, crash report file names, Java notification and SAF names, XML theme template, update prompt, and MCP server identity and config snippets. App storage folders moved from rustudio to mobile-studio in config, data and cache (settings file mobile-studio-settings.json). Internal technical identifiers users never see (crate and library names, egui ids, Lua registry keys, MCP tool names, env vars, saved-place attribute names, rbxtemp asset ids) are unchanged for compatibility.
 5. Own release feed. The in-app updater and changelog screens read releases from adrianaicastsigma-ai/Mobile-Studio instead of upstream.
-6. Version 1.2.3 (workspace crates in Cargo.toml/Cargo.lock and version_name/version_code in manifest.yaml).
-7. CI signing. The universal-apk job signs with this fork's own ANDROID_SIGNING_PEM repository secret; APK file names are mobile-studio-v1.2.3-*.
+6. Version 1.2.4 (workspace crates in Cargo.toml/Cargo.lock and version_name/version_code in manifest.yaml).
+7. CI signing. The universal-apk job signs with this fork's own ANDROID_SIGNING_PEM repository secret; APK file names are mobile-studio-v1.2.4-*.
 8. README, fork notices, and issue-template links point at this repository.
 
 Everything else is unchanged upstream code.
