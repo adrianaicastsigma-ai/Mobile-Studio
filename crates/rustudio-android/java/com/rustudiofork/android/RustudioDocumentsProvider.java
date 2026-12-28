@@ -1,4 +1,4 @@
-package com.logosforgestudios.rustudio;
+package com.rustudiofork.android;
 
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -39,7 +39,7 @@ import java.util.Locale;
  */
 public class RustudioDocumentsProvider extends DocumentsProvider {
     private static final String TAG = "RustudioSAF";
-    public static final String AUTHORITY = "com.logosforgestudios.rustudio.documents";
+    public static final String AUTHORITY = "com.rustudiofork.android.documents";
 
     private static final String ROOT_ID_INTERNAL = "internal";
     private static final String ROOT_ID_EXTERNAL = "external";
