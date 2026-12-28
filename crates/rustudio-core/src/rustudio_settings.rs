@@ -423,6 +423,14 @@ pub const OPTS: &[Opt] = &[
         ]),
     },
     Opt {
+        key: "interface_mode",
+        cat: "Interface",
+        label: "Interface mode",
+        desc: "Editor layout: Mobile is the touch floating-window UI with on-screen controls; Desktop is the mouse-and-keyboard ribbon/dock layout. Applies immediately.",
+        env: "RUSTUDIO_INTERFACE_MODE",
+        kind: OptKind::Choice(&[("desktop", "Desktop"), ("mobile", "Mobile")]),
+    },
+    Opt {
         key: "virtual_mouse",
         cat: "Interface",
         label: "Virtual mouse pointer",
@@ -1469,6 +1477,47 @@ pub fn perf_overlay_enabled() -> bool {
 
 pub fn set_perf_overlay_enabled(on: bool) {
     set_bool("perf_overlay", on);
+}
+
+/// Editor interface mode: touch-first mobile UI or desktop UI.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InterfaceMode {
+    Desktop,
+    Mobile,
+}
+
+/// Resolved interface mode: env override, then the saved setting, then
+/// the platform default (Mobile on Android or when floating windows
+/// are on, Desktop elsewhere).
+pub fn interface_mode() -> InterfaceMode {
+    if let Some(v) = env("RUSTUDIO_INTERFACE_MODE").as_deref() {
+        let v = v.trim();
+        if v.eq_ignore_ascii_case("mobile") {
+            return InterfaceMode::Mobile;
+        }
+        if v.eq_ignore_ascii_case("desktop") {
+            return InterfaceMode::Desktop;
+        }
+    }
+    let saved_v = saved("interface_mode");
+    if let Some(v) = saved_v.as_ref().and_then(|v| v.as_str()) {
+        if v.eq_ignore_ascii_case("mobile") {
+            return InterfaceMode::Mobile;
+        }
+        if v.eq_ignore_ascii_case("desktop") {
+            return InterfaceMode::Desktop;
+        }
+    }
+    if cfg!(target_os = "android") || mobile_floating_windows() {
+        InterfaceMode::Mobile
+    } else {
+        InterfaceMode::Desktop
+    }
+}
+
+/// True when the touch-first mobile interface is in effect.
+pub fn mobile_interface() -> bool {
+    interface_mode() == InterfaceMode::Mobile
 }
 
 pub fn mobile_floating_windows() -> bool {

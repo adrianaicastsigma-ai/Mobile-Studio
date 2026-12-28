@@ -1408,6 +1408,14 @@ mod tests {
         thread_local! {
             static FRAME: std::cell::Cell<u64> = const { std::cell::Cell::new(1) };
         }
+        if !t.any()
+            && t.mode().is_none()
+            && events
+                .iter()
+                .any(|e| matches!(e, Event::Touch { phase: TouchPhase::Start, .. }))
+        {
+            FRAME.with(|f| f.set(1));
+        }
         let frame_no = FRAME.with(|f| {
             let n = f.get();
             f.set(n + 1);

@@ -797,7 +797,7 @@ impl RustudioApp {
         let mut layout = None;
         let mut panels = crate::panels::Panels::default();
         let mut mobile_windows = crate::mobile_windows::MobileWindowManager::new().with_touch_mode(
-            cfg!(target_os = "android") || rustudio_core::rustudio_settings::mobile_floating_windows(),
+            rustudio_core::rustudio_settings::mobile_interface(),
         );
         if !ed.harness.run.no_ui && crate::layout_store::enabled(&ed.harness) {
             let saved = crate::layout_store::load();
@@ -810,7 +810,7 @@ impl RustudioApp {
                 if !l.floating_windows.is_empty() {
                     mobile_windows = crate::mobile_windows::MobileWindowManager::from_saved(&l.floating_windows);
                     mobile_windows.set_touch_mode(
-                        cfg!(target_os = "android") || rustudio_core::rustudio_settings::mobile_floating_windows(),
+                        rustudio_core::rustudio_settings::mobile_interface(),
                     );
                 }
             }
@@ -5426,7 +5426,7 @@ impl RustudioApp {
             }
         });
         let use_mobile_float =
-            cfg!(target_os = "android") || rustudio_core::rustudio_settings::mobile_floating_windows();
+            rustudio_core::rustudio_settings::mobile_interface();
         // (Tabs dragged out of the main dock stay floating inside it.)
         for mv in std::mem::take(&mut self.ed.ui.dock_moves) {
             match &mv {
@@ -5578,7 +5578,7 @@ impl eframe::App for RustudioApp {
             coalesce_touch_moves(&mut raw.events);
             let kb_open = self.keyboard.height(ctx) > 0.0;
             self.ed.virtual_mouse.process_touches(ctx, raw, &self.ed.game.touch.zones, kb_open || start_page);
-            self.ed.game.touch.set_enabled(!start_page, raw);
+            self.ed.game.touch.set_enabled(!start_page && rustudio_core::rustudio_settings::mobile_interface(), raw);
             self.ed.game.touch.filter(ctx, raw, self.ed.game.frame_no);
             // (the clipboard first: it swaps egui-winit's pastes, Ctrl+V,
             // for the system clipboard's text; the menu's and the bar's
@@ -6834,7 +6834,7 @@ impl RustudioApp {
         self.panel_windows(&ctx, &windows, dock_rect);
         // Render touch-friendly in-viewport floating windows (draggable, resizable, click-to-collapse).
         self.mobile_windows.set_touch_mode(
-            cfg!(target_os = "android") || rustudio_core::rustudio_settings::mobile_floating_windows(),
+            rustudio_core::rustudio_settings::mobile_interface(),
         );
         // Process docked minimize / restore requests.
         let min_reqs = std::mem::take(&mut self.ed.ui.minimize_requests);
@@ -7034,7 +7034,7 @@ impl RustudioApp {
                     if self.panels.restore_window(&self.dock, tab) {
                         // Restored the hidden panel in its original OS window.
                     } else if matches!(tab, Tab::Plugin(_))
-                        && (cfg!(target_os = "android") || rustudio_core::rustudio_settings::mobile_floating_windows())
+                        && (rustudio_core::rustudio_settings::mobile_interface())
                     {
                         // On Android/mobile, open ALL plugin DockWidgets directly in the draggable/resizable
                         // MobileWindowManager right inside Normal Editor Mode so plugins work immediately
@@ -7654,7 +7654,7 @@ impl RustudioApp {
         }
 
         self.mobile_windows.set_touch_mode(
-            cfg!(target_os = "android") || rustudio_core::rustudio_settings::mobile_floating_windows(),
+            rustudio_core::rustudio_settings::mobile_interface(),
         );
         let mobile_actions = self.mobile_windows.show_filtered(
             ctx,
