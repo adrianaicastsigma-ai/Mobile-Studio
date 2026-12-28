@@ -31,7 +31,7 @@ struct State {
 static STATE: LazyLock<Mutex<State>> = LazyLock::new(Default::default);
 
 fn dir() -> PathBuf {
-    rustudio_core::paths::cache().join("rustudio").join("group-icons")
+    rustudio_core::paths::cache().join("mobile-studio").join("group-icons")
 }
 
 /// Starts loading these groups' icons (each once per run); `thumbnails`

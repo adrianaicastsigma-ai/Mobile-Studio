@@ -120,11 +120,11 @@ impl Editor {
         });
         ui.add_space(4.0);
         if ui.button("Open Studio Settings (Graphics & Display)...").clicked() {
-            self.ui.studio_settings.open_at("rustudio", false);
+            self.ui.studio_settings.open_at("mobile studio", false);
         }
         ui.small(
             RichText::new(
-                "Configure quality presets (Automatic, Low, Medium, High, Custom), 3D render resolution scale, shadows, AA, and virtual joystick in File > Studio Settings > rustudio.",
+                "Configure quality presets (Automatic, Low, Medium, High, Custom), 3D render resolution scale, shadows, AA, and virtual joystick in File > Studio Settings > Mobile Studio.",
             )
             .weak(),
         );

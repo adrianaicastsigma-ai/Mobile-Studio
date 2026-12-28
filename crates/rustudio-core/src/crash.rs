@@ -18,7 +18,7 @@ pub fn dir() -> PathBuf {
     #[cfg(target_os = "android")]
     return crate::android_dirs::data_dir().join("crash");
     #[cfg(not(target_os = "android"))]
-    crate::paths::cache().join("rustudio").join("crash")
+    crate::paths::cache().join("mobile-studio").join("crash")
 }
 
 /// The report file named for this process (made at install, so the signal
@@ -167,7 +167,7 @@ pub fn install() {
                 notes_block()
             );
             if let Some(p) = write_report(&body) {
-                eprintln!("rustudio: crash report written to {}", p.display());
+                eprintln!("Mobile Studio: crash report written to {}", p.display());
             }
         }
         default_hook(info);

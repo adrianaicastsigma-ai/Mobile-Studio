@@ -348,7 +348,7 @@ pub fn wgpu_options_with(
 }
 
 /// Explicit Presentation override from `RUSTUDIO_PERF_PRESENT` or the saved
-/// `"present"` setting in `rustudio-settings.json`.
+/// `"present"` setting in `mobile-studio-settings.json`.
 fn perf_present_override() -> Option<String> {
     std::env::var("RUSTUDIO_PERF_PRESENT")
         .ok()

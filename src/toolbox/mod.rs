@@ -387,7 +387,7 @@ fn persist_path() -> std::path::PathBuf {
     if let Some(p) = std::env::var_os("RUSTUDIO_TOOLBOX_STATE") {
         return p.into();
     }
-    rustudio_core::paths::config().join("rustudio").join("toolbox.json")
+    rustudio_core::paths::config().join("mobile-studio").join("toolbox.json")
 }
 
 fn load_persist() -> Persist {

@@ -80,7 +80,7 @@ public class RustudioActivity extends NativeActivity {
     private static final int REQ_STORAGE_PERMISSION = 4108;
     private static final int REQ_SAF_CREATE_DOC = 0x5253;
     private static final int REQ_SAF_OPEN_DOC = 0x5254;
-    private static final String PREFS_NAME = "rustudio_prefs";
+    private static final String PREFS_NAME = "mobile_studio_prefs";
     private static final String PREF_STORAGE_PROMPTED = "storage_perm_prompted_v1";
     private static final String ACTION_INSTALL_COMMIT = "com.mobilestudio.android.ACTION_INSTALL_COMMIT";
     private ImeProxyView imeView;
@@ -715,7 +715,7 @@ public class RustudioActivity extends NativeActivity {
                     }
                 } catch (Throwable ignored) {
                 }
-                String fileName = "rustudio-exit-" + (ts / 1000L) + "-r" + reason + ".txt";
+                String fileName = "mobile-studio-exit-" + (ts / 1000L) + "-r" + reason + ".txt";
                 exportExitInfoToDownloads(fileName, sb.toString());
             }
             if (newestTs > lastSeenTs) {
@@ -763,7 +763,7 @@ public class RustudioActivity extends NativeActivity {
             public void run() {
                 harvestHistoricalExitReasons();
             }
-        }, "rustudio-exit-harvester");
+        }, "mobile-studio-exit-harvester");
         exitHarvester.setPriority(Thread.MIN_PRIORITY);
         exitHarvester.start();
         super.onCreate(savedInstanceState);
@@ -807,7 +807,7 @@ public class RustudioActivity extends NativeActivity {
             }
         } catch (Throwable t) {
             mcpServiceRunning = false;
-            android.util.Log.w("RustudioMcp", "Failed to update McpForegroundService (active=" + active + ")", t);
+            android.util.Log.w("MobileStudioMcp", "Failed to update McpForegroundService (active=" + active + ")", t);
         }
     }
 
@@ -1365,7 +1365,7 @@ public class RustudioActivity extends NativeActivity {
             int sessionId = installer.createSession(params);
             session = installer.openSession(sessionId);
             try (FileInputStream in = new FileInputStream(apk);
-                 OutputStream out = session.openWrite("rustudio_update.apk", 0, apk.length())) {
+                 OutputStream out = session.openWrite("mobile-studio-update.apk", 0, apk.length())) {
                 byte[] buf = new byte[65536];
                 int n;
                 while ((n = in.read(buf)) > 0) {

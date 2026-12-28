@@ -1191,9 +1191,9 @@ pub fn parse_xml_theme(xml: &str) -> Result<CustomTheme, String> {
         // Closing tag
         if let Some(closing) = raw_tag.strip_prefix('/') {
             let tag_name = closing.trim();
-            if tag_name.eq_ignore_ascii_case("RustudioTheme") {
+            if (tag_name.eq_ignore_ascii_case("RustudioTheme") || tag_name.eq_ignore_ascii_case("MobileStudioTheme")) {
                 if !in_root {
-                    return Err("Unexpected </RustudioTheme> without opening tag".to_string());
+                    return Err("Unexpected </MobileStudioTheme> without opening tag".to_string());
                 }
                 in_root = false;
                 saw_close_root = true;
@@ -1218,9 +1218,9 @@ pub fn parse_xml_theme(xml: &str) -> Result<CustomTheme, String> {
         };
         let attrs = parse_xml_attributes(attr_part)?;
 
-        if tag_name.eq_ignore_ascii_case("RustudioTheme") {
+        if (tag_name.eq_ignore_ascii_case("RustudioTheme") || tag_name.eq_ignore_ascii_case("MobileStudioTheme")) {
             if saw_root {
-                return Err("Multiple <RustudioTheme> root elements found".to_string());
+                return Err("Multiple <MobileStudioTheme> root elements found".to_string());
             }
             saw_root = true;
             in_root = !self_closing;
@@ -1332,15 +1332,15 @@ pub fn generate_xml_documentation() -> String {
   4. Color values support:
      - #RGB       (e.g. #FFF)
      - #RRGGBB    (e.g. #1D63FF)
-     - #RRGGBBAA  (e.g. #1D63FF33 for translucent overlays/highlights)
+     - #RRGGBBAA  (e.g. #E11D2E33 for translucent overlays/highlights)
   5. Contrast tip: keep at least 4.5:1 contrast between `text` and `panel`/`card`,
      and keep `text_on_accent` readable over `accent`.
-  6. Import via Studio Settings -> RUSTUDIO -> Themes -> "Import XML Theme File".
+  6. Import via Studio Settings -> Mobile Studio -> Themes -> "Import XML Theme File".
 
   NOTE: This file is itself a valid, immediately importable XML theme!
   ============================================================================
 -->
-<RustudioTheme name="Rustudio Custom Template" base="dark" author="Rustudio" version="1">
+<MobileStudioTheme name="Mobile Studio Custom Template" base="dark" author="Mobile Studio" version="1">
   <Colors>
 "#,
     );
@@ -1374,7 +1374,7 @@ pub fn generate_xml_documentation() -> String {
 
 /// Directory where imported user XML themes are stored (`<config_dir>/rustudio/themes`).
 pub fn themes_dir() -> PathBuf {
-    rustudio_core::paths::config().join("rustudio").join("themes")
+    rustudio_core::paths::config().join("mobile-studio").join("themes")
 }
 
 fn load_themes_from_dir(dir: &Path) -> Vec<CustomTheme> {

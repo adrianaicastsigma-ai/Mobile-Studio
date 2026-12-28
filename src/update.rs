@@ -254,7 +254,7 @@ impl Updater {
                 let bg_resp = ui.allocate_rect(screen, Sense::click_and_drag());
                 ui.painter().rect_filled(bg_resp.rect, 0.0, pal.canvas);
 
-                // Top-left Rustudio brand lockup (own bundled app icon + bold "rustudio").
+                // Top-left Mobile Studio brand lockup (own bundled app icon + bold "Mobile Studio").
                 let brand_pos = screen.min + Vec2::new(18.0, 14.0);
                 let brand_rect = egui::Rect::from_min_size(brand_pos, Vec2::new(180.0, 28.0));
                 ui.scope_builder(egui::UiBuilder::new().max_rect(brand_rect), |ui| {
@@ -262,7 +262,7 @@ impl Updater {
                         ui.spacing_mut().item_spacing.x = 8.0;
                         crate::icons::logo(ui, 22.0);
                         ui.label(
-                            RichText::new("rustudio")
+                            RichText::new("Mobile Studio")
                                 .size(15.5)
                                 .strong()
                                 .color(pal.text),
@@ -357,7 +357,7 @@ impl Updater {
                                             ui.vertical(|ui| {
                                                 ui.spacing_mut().item_spacing.y = 3.0;
                                                 ui.label(
-                                                    RichText::new(format!("Rustudio {}", rel.version))
+                                                    RichText::new(format!("Mobile Studio {}", rel.version))
                                                         .size(16.0)
                                                         .strong()
                                                         .color(pal.text),
@@ -669,7 +669,7 @@ fn agent() -> ureq::Agent {
             .timeout_per_read(Some(Duration::from_secs(60)))
             .max_idle_connections_per_host(rustudio_account::http::MAX_IDLE_CONNECTIONS_PER_HOST)
             .max_idle_connections(rustudio_account::http::MAX_IDLE_CONNECTIONS)
-            .user_agent(concat!("rustudio/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("mobile-studio/", env!("CARGO_PKG_VERSION")))
             .build(),
     )
 }
@@ -956,7 +956,7 @@ fn source_build() -> bool {
 }
 
 fn snooze_file() -> PathBuf {
-    rustudio_core::paths::config().join("rustudio").join("update-dismissed")
+    rustudio_core::paths::config().join("mobile-studio").join("update-dismissed")
 }
 
 fn now() -> u64 {
@@ -986,9 +986,9 @@ fn install_root() -> Result<PathBuf, String> {
         exe.ancestors()
             .find(|p| p.extension().is_some_and(|x| x == "app"))
             .map(Path::to_path_buf)
-            .ok_or_else(|| "rustudio isn't running from an .app bundle".into())
+            .ok_or_else(|| "Mobile Studio isn't running from an .app bundle".into())
     } else {
-        exe.parent().map(Path::to_path_buf).ok_or_else(|| "rustudio's folder is unknown".into())
+        exe.parent().map(Path::to_path_buf).ok_or_else(|| "Mobile Studio's folder is unknown".into())
     }
 }
 
@@ -1038,7 +1038,7 @@ fn install(r: &Release, progress: &Progress) -> Result<PathBuf, String> {
             }
         }
     }
-    let apk_path = cache.join("rustudio-update.apk");
+    let apk_path = cache.join("mobile-studio-update.apk");
     std::fs::write(&apk_path, &bytes).map_err(|e| format!("Failed to write update APK: {e}"))?;
     let status = crate::android::jni::install_apk(&apk_path)
         .map_err(|e| format!("Failed to launch Android installer: {e}"))?;

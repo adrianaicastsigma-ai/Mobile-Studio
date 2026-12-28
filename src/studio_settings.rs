@@ -156,7 +156,7 @@ pub const RUSTUDIO_GENERAL_PAGE: usize = PAGES.len() + 4;
 
 /// Backwards-compatible alias for the first Rustudio settings page.
 pub const RUSTUDIO_PAGE: usize = RUSTUDIO_THEMES_PAGE;
-const RUSTUDIO_PAGE_NAME: &str = "rustudio";
+const RUSTUDIO_PAGE_NAME: &str = "mobile studio";
 
 #[derive(Clone, Copy, Debug)]
 struct RustudioSubPage {
@@ -240,7 +240,7 @@ impl Def {
 }
 
 fn default_dir(name: &str) -> String {
-    rustudio_core::paths::data().join("rustudio").join(name).display().to_string()
+    rustudio_core::paths::data().join("mobile-studio").join(name).display().to_string()
 }
 
 /// Index of (class, member) in DEFS.
@@ -278,7 +278,7 @@ fn store() -> &'static RwLock<Store> {
 }
 
 fn default_file() -> PathBuf {
-    rustudio_core::paths::config().join("rustudio").join("studio-settings.json")
+    rustudio_core::paths::config().join("mobile-studio").join("studio-settings.json")
 }
 
 /// Startup: a run a person drives reads and keeps the user's settings
@@ -318,7 +318,7 @@ fn load_into(s: &mut Store, f: &std::path::Path) {
     let map: serde_json::Map<String, serde_json::Value> = match serde_json::from_str(&text) {
         Ok(m) => m,
         Err(e) => {
-            eprintln!("rustudio: ignoring {}: {e}", f.display());
+            eprintln!("Mobile Studio: ignoring {}: {e}", f.display());
             return;
         }
     };
@@ -827,7 +827,7 @@ impl Dialog {
             self.page = RUSTUDIO_PLUGINS_PAGE;
         } else if page.eq_ignore_ascii_case("general") || page.eq_ignore_ascii_case("general & sync") {
             self.page = RUSTUDIO_GENERAL_PAGE;
-        } else if page.eq_ignore_ascii_case(RUSTUDIO_PAGE_NAME) {
+        } else if page.eq_ignore_ascii_case(RUSTUDIO_PAGE_NAME) || page.eq_ignore_ascii_case("rustudio") {
             self.page = RUSTUDIO_PAGE;
         }
     }
@@ -846,7 +846,7 @@ impl Dialog {
         q.is_empty()
             || o.cat.to_lowercase().contains(&q)
             || o.label.to_lowercase().contains(&q)
-            || RUSTUDIO_PAGE_NAME.contains(&q)
+            || RUSTUDIO_PAGE_NAME.contains(&q) || "rustudio".contains(&q)
     }
 
     fn matches_themes(&self) -> bool {
@@ -855,7 +855,7 @@ impl Dialog {
             return true;
         }
         "themes dark light rose pine christmas xml import export palette color appearance".contains(&q)
-            || RUSTUDIO_PAGE_NAME.contains(&q)
+            || RUSTUDIO_PAGE_NAME.contains(&q) || "rustudio".contains(&q)
     }
 
     pub fn ui(&mut self, ctx: &egui::Context) {

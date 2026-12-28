@@ -166,7 +166,7 @@ pub struct DraggerSettings {
 
 fn path() -> PathBuf {
     let base = rustudio_core::paths::config();
-    base.join("rustudio").join("layout.json")
+    base.join("mobile-studio").join("layout.json")
 }
 
 impl Harness {
@@ -243,7 +243,7 @@ pub fn load() -> Option<Layout> {
     match serde_json::from_str::<Layout>(&text) {
         Ok(l) => migrate_layout(l),
         Err(e) => {
-            eprintln!("rustudio: ignoring {}: {e}", path().display());
+            eprintln!("Mobile Studio: ignoring {}: {e}", path().display());
             None
         }
     }

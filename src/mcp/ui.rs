@@ -39,7 +39,7 @@ const COPY_FEEDBACK_DURATION: Duration = Duration::from_millis(1800);
 fn exe() -> String {
     std::env::current_exe()
         .map(|p| p.display().to_string())
-        .unwrap_or_else(|_| "rustudio".into())
+        .unwrap_or_else(|_| "mobile-studio".into())
 }
 
 fn shell_quote(s: &str) -> String {
@@ -74,12 +74,12 @@ pub fn snippets(url: &str, token: Option<&str>) -> Snippets {
         http["headers"] = h;
     }
     Snippets {
-        claude_http: format!("claude mcp add --scope user --transport http rustudio {url}{header}"),
-        claude_stdio: format!("claude mcp add --scope user rustudio -- {} mcp", shell_quote(&exe)),
-        json_http: serde_json::to_string_pretty(&serde_json::json!({ "mcpServers": { "rustudio": http } }))
+        claude_http: format!("claude mcp add --scope user --transport http mobile-studio {url}{header}"),
+        claude_stdio: format!("claude mcp add --scope user mobile-studio -- {} mcp", shell_quote(&exe)),
+        json_http: serde_json::to_string_pretty(&serde_json::json!({ "mcpServers": { "mobile-studio": http } }))
             .unwrap_or_default(),
         json_stdio: serde_json::to_string_pretty(
-            &serde_json::json!({ "mcpServers": { "rustudio": { "command": exe, "args": ["mcp"] } } }),
+            &serde_json::json!({ "mcpServers": { "mobile-studio": { "command": exe, "args": ["mcp"] } } }),
         )
         .unwrap_or_default(),
     }
@@ -776,10 +776,10 @@ impl Editor {
                             status_pill(ui, "1", alpha_tint(t.accent, 36), t.accent);
                             ui.vertical(|ui| {
                                 ui.label(RichText::new("Name").small().color(t.text_dim));
-                                ui.label(RichText::new("Rustudio").monospace().strong().color(t.text));
+                                ui.label(RichText::new("Mobile Studio").monospace().strong().color(t.text));
                             });
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                copy_button(ui, t, "claude_name", "Copy", "Rustudio", false);
+                                copy_button(ui, t, "claude_name", "Copy", "Mobile Studio", false);
                             });
                         });
                     });
@@ -868,7 +868,7 @@ impl Editor {
                     sub_box_frame(t).show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.vertical(|ui| {
-                                ui.label(RichText::new("Rustudio Custom GPT (Optional)").size(12.0).strong().color(t.text));
+                                ui.label(RichText::new("Mobile Studio Custom GPT (Optional)").size(12.0).strong().color(t.text));
                                 ui.label(
                                     RichText::new("Paste your 100-character Connect Code directly into the chat.")
                                         .small()
@@ -982,7 +982,7 @@ impl Editor {
                         .min_size(Vec2::new(0.0, 26.0));
                     if ui.add(add_btn).on_hover_text(&sn.claude_stdio).clicked() {
                         let r = std::process::Command::new("claude")
-                            .args(["mcp", "add", "--scope", "user", "rustudio", "--", &exe(), "mcp"])
+                            .args(["mcp", "add", "--scope", "user", "mobile-studio", "--", &exe(), "mcp"])
                             .output();
                         let msg = match r {
                             Ok(o) if o.status.success() => {
@@ -1467,13 +1467,13 @@ mod tests {
         let s = super::snippets("http://127.0.0.1:44755/mcp", Some("abc"));
         assert!(
             s.claude_http
-                .contains("--transport http rustudio http://127.0.0.1:44755/mcp --header \"Authorization: Bearer abc\""),
+                .contains("--transport http mobile-studio http://127.0.0.1:44755/mcp --header \"Authorization: Bearer abc\""),
             "{}",
             s.claude_http
         );
         assert!(s.claude_stdio.ends_with(" mcp") && s.claude_stdio.contains("-- "));
         let j: serde_json::Value = serde_json::from_str(&s.json_http).unwrap();
-        assert_eq!(j["mcpServers"]["rustudio"]["headers"]["Authorization"], "Bearer abc");
+        assert_eq!(j["mcpServers"]["mobile-studio"]["headers"]["Authorization"], "Bearer abc");
         let n = super::snippets("http://x/mcp", None);
         assert!(!n.claude_http.contains("--header"));
         assert_eq!(super::shell_quote("/a b/c"), "'/a b/c'");

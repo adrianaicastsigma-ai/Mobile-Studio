@@ -1143,7 +1143,7 @@ pub fn try_create_texture(device: &wgpu::Device, desc: &wgpu::TextureDescriptor<
         None => Some(texture),
         Some(e) => {
             log::warn!(
-                "rustudio: no GPU memory for a {}x{} {} texture ({}): drawn without it — {e}",
+                "Mobile Studio: no GPU memory for a {}x{} {} texture ({}): drawn without it — {e}",
                 desc.size.width,
                 desc.size.height,
                 desc.label.unwrap_or("unnamed"),

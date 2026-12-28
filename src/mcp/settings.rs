@@ -180,7 +180,7 @@ pub fn path() -> Option<PathBuf> {
     if let Some(p) = std::env::var_os("RUSTUDIO_MCP_SETTINGS") {
         return Some(PathBuf::from(p));
     }
-    Some(dirs::config_dir()?.join("rustudio").join("mcp.json"))
+    Some(dirs::config_dir()?.join("mobile-studio").join("mcp.json"))
 }
 
 impl McpSettings {
@@ -192,7 +192,7 @@ impl McpSettings {
             .and_then(|t| match serde_json::from_str::<McpSettings>(&t) {
                 Ok(s) => Some(s),
                 Err(e) => {
-                    eprintln!("rustudio: ignoring the MCP settings ({e})");
+                    eprintln!("Mobile Studio: ignoring the MCP settings ({e})");
                     None
                 }
             })

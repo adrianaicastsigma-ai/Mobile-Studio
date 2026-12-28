@@ -167,7 +167,7 @@ pub fn cookie_file() -> PathBuf {
     }
     dirs::config_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("rustudio")
+        .join("mobile-studio")
         .join("roblox-cookie")
 }
 
@@ -457,7 +457,7 @@ pub fn cache_path() -> PathBuf {
         .unwrap_or_else(|| {
             dirs::cache_dir()
                 .unwrap_or_else(|| PathBuf::from("."))
-                .join("rustudio")
+                .join("mobile-studio")
         });
     base.join("session.json")
 }

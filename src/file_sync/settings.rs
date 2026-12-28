@@ -193,7 +193,7 @@ pub fn path() -> Option<PathBuf> {
     if let Some(p) = std::env::var_os("RUSTUDIO_FILE_SYNC_SETTINGS") {
         return Some(PathBuf::from(p));
     }
-    Some(dirs::config_dir()?.join("rustudio").join("file-sync.json"))
+    Some(dirs::config_dir()?.join("mobile-studio").join("file-sync.json"))
 }
 
 impl FileSyncSettings {
@@ -202,7 +202,7 @@ impl FileSyncSettings {
             .and_then(|t| match serde_json::from_str::<FileSyncSettings>(&t) {
                 Ok(s) => Some(s),
                 Err(e) => {
-                    eprintln!("rustudio: ignoring the File Sync settings ({e})");
+                    eprintln!("Mobile Studio: ignoring the File Sync settings ({e})");
                     None
                 }
             })

@@ -200,7 +200,7 @@ impl Default for UiState {
 
 fn recent_file() -> PathBuf {
     let base = rustudio_core::paths::config();
-    base.join("rustudio").join("recent.txt")
+    base.join("mobile-studio").join("recent.txt")
 }
 
 fn load_recent() -> Vec<PathBuf> {

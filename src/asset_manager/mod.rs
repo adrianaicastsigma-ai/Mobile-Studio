@@ -1775,7 +1775,7 @@ fn now_iso() -> String {
 }
 
 fn persist_path() -> Option<PathBuf> {
-    Some(dirs::config_dir()?.join("rustudio").join("asset_manager.json"))
+    Some(dirs::config_dir()?.join("mobile-studio").join("asset_manager.json"))
 }
 
 fn load_persist() -> Persist {

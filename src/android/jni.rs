@@ -843,7 +843,7 @@ fn write_clipboard(text: &str) -> Result<()> {
         if cm.is_null() {
             return Err(jni::errors::Error::NullPtr("ClipboardManager"));
         }
-        let label = env.new_string("rustudio")?;
+        let label = env.new_string("Mobile Studio")?;
         let jtext = env.new_string(text)?;
         let clip = env
             .call_static_method(

@@ -742,7 +742,7 @@ fn import_3d(lua: &Lua, path: &std::path::Path, rig: bool, _extra: &Value) -> Re
         return Err("Unsupported file format".into());
     }
     if !rig {
-        return Err("rustudio: ImportFbxRig reads rigs only".into());
+        return Err("Mobile Studio: ImportFbxRig reads rigs only".into());
     }
     let id = {
         use std::hash::{Hash, Hasher};

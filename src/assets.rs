@@ -73,7 +73,7 @@ pub fn content_dir() -> PathBuf {
             return PathBuf::from(p);
         }
     }
-    let link = crate::paths::data().join("rustudio/content");
+    let link = crate::paths::data().join("mobile-studio/content");
     if !link.exists() {
         // No link to a Studio install: Studio installed on this Mac, else
         // the copy rustudio downloaded.
@@ -91,7 +91,7 @@ pub fn cache_dir() -> PathBuf {
             return PathBuf::from(p);
         }
     }
-    crate::paths::cache().join("rustudio")
+    crate::paths::cache().join("mobile-studio")
 }
 
 /// An optional local asset store: a folder of `<id>` or `<id>.<ext>` files,
@@ -157,7 +157,7 @@ fn ledger_path(id: u64) -> Option<PathBuf> {
         .unwrap_or_else(|_| data.join("rbxasset/ledger.json"));
     let sources = std::env::var("RUSTUDIO_ASSET_SOURCES")
         .map(PathBuf::from)
-        .unwrap_or_else(|_| data.join("rustudio/asset-sources.json"));
+        .unwrap_or_else(|_| data.join("mobile-studio/asset-sources.json"));
     static LEDGER: Mutex<Option<(std::time::SystemTime, HashMap<u64, PathBuf>)>> = Mutex::new(None);
     static SOURCES: Mutex<Option<(std::time::SystemTime, HashMap<u64, PathBuf>)>> = Mutex::new(None);
     path_map(&LEDGER, &ledger, id)

@@ -324,7 +324,7 @@ fn handle(req: &Request, out: &mut TcpStream, tx: &Sender<Job>, shared: &Arc<Mut
             out,
             "401 Unauthorized",
             &h,
-            br#"{"error":"rustudio MCP: missing or wrong token (Authorization: Bearer <token>; the MCP panel in rustudio's top bar shows it)"}"#,
+            br#"{"error":"mobile-studio MCP: missing or wrong token (Authorization: Bearer <token>; the MCP panel in Mobile Studio's top bar shows it)"}"#,
         );
     }
     let session = req.header("mcp-session-id").map(String::from);
@@ -407,18 +407,18 @@ fn call_editor(tx: &Sender<Job>, shared: &Arc<Mutex<Shared>>, tool: &str, args: 
             }
         } else {
             return ToolResult::error(
-                "Rustudio is backgrounded on Android; bring it to the foreground before calling MCP tools.",
+                "Mobile Studio is backgrounded on Android; bring it to the foreground before calling MCP tools.",
             );
         }
     }
     let (reply, rx) = channel();
     if tx.send(Job { tool: tool.to_string(), args, client: client.to_string(), reply }).is_err() {
-        return ToolResult::error("rustudio's MCP server stopped");
+        return ToolResult::error("Mobile Studio's MCP server stopped");
     }
     if let Some(ctx) = shared.lock().unwrap().ctx.clone() {
         ctx.request_repaint();
     }
-    rx.recv_timeout(CALL_TIMEOUT).unwrap_or_else(|_| ToolResult::error("rustudio didn't answer the call (the window closed, or its frame loop is stuck)"))
+    rx.recv_timeout(CALL_TIMEOUT).unwrap_or_else(|_| ToolResult::error("Mobile Studio didn't answer the call (the window closed, or its frame loop is stuck)"))
 }
 
 pub struct Reply {
@@ -457,7 +457,7 @@ pub fn handle_message(msg: &J, info: &J, call: &mut dyn FnMut(&str, J) -> ToolRe
             let mut r = ok(json!({
                 "protocolVersion": version,
                 "capabilities": { "tools": { "listChanged": false } },
-                "serverInfo": { "name": "rustudio", "title": "RuStudio", "version": env!("CARGO_PKG_VERSION") },
+                "serverInfo": { "name": "mobile-studio", "title": "Mobile Studio", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": instructions(info),
             }));
             r.initialized = Some(client);
@@ -513,7 +513,7 @@ mod tests {
         let r = rpc(json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": { "protocolVersion": "2025-03-26", "clientInfo": { "name": "claude-code", "version": "2.0" } } }));
         let res = r.response.unwrap();
         assert_eq!(res["result"]["protocolVersion"], "2025-03-26");
-        assert_eq!(res["result"]["serverInfo"]["name"], "rustudio");
+        assert_eq!(res["result"]["serverInfo"]["name"], "mobile-studio");
         assert_eq!(r.initialized.as_deref(), Some("claude-code 2.0"));
         // An unknown version gets the newest.
         let r = rpc(json!({ "jsonrpc": "2.0", "id": 2, "method": "initialize", "params": { "protocolVersion": "1999-01-01" } }));
@@ -581,7 +581,7 @@ mod tests {
         assert!(head.starts_with("HTTP/1.1 401"), "{head}");
         let (head, body) = post(Some("t0k"), r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"clientInfo":{"name":"test"}}}"#);
         assert!(head.starts_with("HTTP/1.1 200") && head.contains("Mcp-Session-Id"), "{head}");
-        assert!(body.contains("rustudio"));
+        assert!(body.contains("mobile-studio"));
         assert_eq!(shared.lock().unwrap().connected().len(), 1);
         let (_, body) = post(Some("t0k"), r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"session_info"}}"#);
         assert!(body.contains("ran session_info"), "{body}");

@@ -6628,7 +6628,7 @@ pub fn luau_flags() {
             "LuauExportedTypesParticipateInScc",
         ] {
             if Lua::set_fflag(f, true).is_err() {
-                eprintln!("rustudio: Luau flag {f} missing");
+                eprintln!("Mobile Studio: Luau flag {f} missing");
             }
         }
     });

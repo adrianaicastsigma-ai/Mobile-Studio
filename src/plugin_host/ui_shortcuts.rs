@@ -46,7 +46,7 @@ pub fn file() -> PathBuf {
     if let Some(p) = std::env::var_os("RUSTUDIO_PLUGIN_SHORTCUTS") {
         return PathBuf::from(p);
     }
-    rustudio_core::paths::config().join("rustudio").join("plugin-shortcuts.json")
+    rustudio_core::paths::config().join("mobile-studio").join("plugin-shortcuts.json")
 }
 
 impl Shortcuts {

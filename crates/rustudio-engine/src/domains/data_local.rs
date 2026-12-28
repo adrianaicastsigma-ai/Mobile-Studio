@@ -286,7 +286,7 @@ local function published()
     if (tonumber(game.PlaceId) or 0) == 0 then
         error("You must publish this place to the web to access DataStore.", 0)
     end
-    error("rustudio: session DataStore backend is not implemented", 0)
+    error("Mobile Studio: session DataStore backend is not implemented", 0)
 end
 function M.GetDataStore(self, name, scope) published() return get_store(name, scope, false) end
 function M.GetGlobalDataStore(self) published() return get_store("__global", "global", false) end

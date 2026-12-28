@@ -700,7 +700,7 @@ impl RustudioApp {
             local_load: LocalLoadState::default(),
         };
         ed.info(format!(
-            "rustudio {} ready. Reflection database has {} classes.",
+            "Mobile Studio {} ready. Reflection database has {} classes.",
             env!("CARGO_PKG_VERSION"),
             doc::db().classes.len()
         ));
@@ -816,7 +816,7 @@ impl RustudioApp {
             }
             layout = Some(crate::layout_store::Saver::new(saved.as_ref()));
             // (plugin widgets' restore state beside layout.json)
-            crate::plugin_host::widgets_ui::set_persist_dir(Some(rustudio_core::paths::config().join("rustudio")));
+            crate::plugin_host::widgets_ui::set_persist_dir(Some(rustudio_core::paths::config().join("mobile-studio")));
         }
         strip_disabled_native_tabs(&mut dock, &mut panels, ed.builtin_tools);
         if let Some(rs) = ed.game.render_state.as_ref() {
@@ -3094,7 +3094,7 @@ impl Editor {
     }
 
     pub fn open_configs_action(&mut self) {
-        let dir = rustudio_core::paths::config().join("rustudio");
+        let dir = rustudio_core::paths::config().join("mobile-studio");
         let _ = std::fs::create_dir_all(&dir);
         #[cfg(not(target_os = "android"))]
         {
@@ -3124,7 +3124,7 @@ impl Editor {
         if !self.configs_window_open {
             return;
         }
-        let dir = rustudio_core::paths::config().join("rustudio");
+        let dir = rustudio_core::paths::config().join("mobile-studio");
         let screen = ctx.content_rect();
         let win_w = (screen.width() - 32.0).clamp(300.0, 500.0);
         let win_h = (screen.height() - 28.0).clamp(220.0, 420.0);
@@ -4138,12 +4138,12 @@ impl Editor {
             && self.terrain_ed.tool.is_some_and(crate::terrain_editor::Tool::is_region)
         {
             if self.terrain_ed.clipboard.is_some() && self.harness.selftest.is_none() {
-                ctx.copy_text("rustudio: terrain region copied".to_string());
+                ctx.copy_text("Mobile Studio: terrain region copied".to_string());
             }
             return;
         }
         if self.clipboard.is_some() && self.harness.selftest.is_none() {
-            ctx.copy_text(format!("rustudio: {} object(s) copied", self.game.doc.selection.len()));
+            ctx.copy_text(format!("Mobile Studio: {} object(s) copied", self.game.doc.selection.len()));
         }
     }
 
@@ -4281,7 +4281,7 @@ impl Editor {
             // After an update the running file was renamed: start the new one.
             let exe = crate::update::installed_exe()
                 .or_else(|| std::env::current_exe().ok())
-                .unwrap_or_else(|| PathBuf::from("rustudio"));
+                .unwrap_or_else(|| PathBuf::from("mobile-studio"));
             match std::process::Command::new(&exe).args(&args).spawn() {
                 Ok(_) => std::process::exit(0),
                 Err(e) => self.error(format!("Restart failed: couldn't start {}: {e}", exe.display())),
@@ -5390,7 +5390,7 @@ impl RustudioApp {
                 }
                 Err(_) => {
                     w.fails += 1;
-                    eprintln!("rustudio: panel window {} could not be shown ({} frames)", w.key, w.fails);
+                    eprintln!("Mobile Studio: panel window {} could not be shown ({} frames)", w.key, w.fails);
                     ctx.request_repaint();
                     w.fails >= rustudio_core::mech::PANEL_WINDOW_MAX_FAILS
                 }
@@ -6254,13 +6254,13 @@ impl RustudioApp {
                 crate::studio_settings::ThemeUiAction::ImportXmlTheme => {
                     let req = Request::new()
                         .set_title("Import XML Theme")
-                        .add_filter("Rustudio XML Theme", &["xml"]);
+                        .add_filter("Mobile Studio XML Theme", &["xml"]);
                     self.ed.dialogs.start(Purpose::ImportXmlTheme, req, Kind::PickFile);
                 }
                 crate::studio_settings::ThemeUiAction::ExportXmlThemeDocs => {
                     let req = Request::new()
                         .set_title("Export XML Theme Documentation")
-                        .set_file_name("rustudio-theme-guide.xml")
+                        .set_file_name("mobile-studio-theme-guide.xml")
                         .add_filter("XML File", &["xml"]);
                     self.ed.dialogs.start(Purpose::ExportXmlThemeDocs, req, Kind::SaveFile);
                 }
@@ -6404,7 +6404,7 @@ impl RustudioApp {
                         ui.spacing_mut().item_spacing.x = 6.0;
                         crate::icons::logo(ui, 18.0);
                         ui.label(
-                            RichText::new("rustudio")
+                            RichText::new("Mobile Studio")
                                 .size(14.0)
                                 .strong()
                                 .color(theme::current().text),

@@ -240,7 +240,7 @@ impl SuitePrefs {
         }
         #[cfg(not(target_arch = "wasm32"))]
         rustudio_core::paths::config()
-            .join("rustudio")
+            .join("mobile-studio")
             .join("plugin_suite.json")
     }
 

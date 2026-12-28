@@ -19,8 +19,8 @@ public class McpForegroundService extends Service {
     public static final String ACTION_STOP =
             "com.mobilestudio.android.action.MCP_SERVER_STOP";
 
-    private static final String TAG = "RustudioMcp";
-    private static final String CHANNEL_ID = "rustudio_mcp_server";
+    private static final String TAG = "MobileStudioMcp";
+    private static final String CHANNEL_ID = "mobile_studio_mcp_server";
     private static final String CHANNEL_NAME = "Mobile Studio MCP Server";
     private static final String CHANNEL_DESC = "MCP server running in background";
     private static final int NOTIFICATION_ID = 0x52534D43;

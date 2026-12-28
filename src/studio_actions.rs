@@ -887,7 +887,7 @@ impl Editor {
                             Err(e) => self.error(format!("Could not read diagnostic log: {e}")),
                         }
                     } else {
-                        self.info("Logs are stored in Android/data/com.mobilestudio.android/cache/rustudio/logs");
+                        self.info("Logs are stored in Android/data/com.mobilestudio.android/cache/mobile-studio/logs");
                     }
                 }
                 #[cfg(not(target_os = "android"))]
@@ -2119,7 +2119,7 @@ impl Editor {
         let Some(class) = self.game.doc.class_of(r) else { return };
         let dir = match crate::studio_settings::get("Studio", "DefaultInstancesDir") {
             Some(crate::studio_settings::Val::Str(s)) if !s.is_empty() => std::path::PathBuf::from(s),
-            _ => rustudio_core::paths::data().join("rustudio").join("DefaultInstances"),
+            _ => rustudio_core::paths::data().join("mobile-studio").join("DefaultInstances"),
         };
         if let Err(e) = std::fs::create_dir_all(&dir) {
             return self.error(format!("Save as Default Instance: {e}"));

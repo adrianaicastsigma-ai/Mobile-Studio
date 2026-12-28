@@ -2,7 +2,7 @@
 //! behaviours that were only reachable through `RUSTUDIO_*` environment
 //! variables. Roblox Studio's settings stay in src/studio_settings.rs; these
 //! are rustudio's additions and live in their own file,
-//! `$XDG_CONFIG_HOME/rustudio/rustudio-settings.json` (only values that differ
+//! `$XDG_CONFIG_HOME/rustudio/mobile-studio-settings.json` (only values that differ
 //! from the defaults; real Studio never reads it).
 //!
 //! Every option is read through one function below: the environment variable
@@ -750,7 +750,7 @@ struct Store {
 static STORE: RwLock<Store> = RwLock::new(Store { vals: None, file: None, dirty: None });
 
 fn default_file() -> PathBuf {
-    crate::paths::config().join("rustudio").join("rustudio-settings.json")
+    crate::paths::config().join("mobile-studio").join("mobile-studio-settings.json")
 }
 
 /// Which file a run reads, if any: `persist` (a run a person drives) gives
@@ -776,7 +776,7 @@ pub fn init(persist: bool) {
         .and_then(|t| match serde_json::from_str::<serde_json::Map<String, Value>>(&t) {
             Ok(m) => Some(m),
             Err(e) => {
-                eprintln!("rustudio: ignoring {}: {e}", f.display());
+                eprintln!("Mobile Studio: ignoring {}: {e}", f.display());
                 None
             }
         })
@@ -1122,7 +1122,7 @@ pub fn resolve_tool_impl(env: Option<&str>, saved: Option<&Value>) -> ToolImpl {
             {
                 ToolImpl::Rustudio
             } else {
-                eprintln!("rustudio: unknown tool choice {v:?} (rustudio|roblox), using rustudio");
+                eprintln!("Mobile Studio: unknown tool choice {v:?} (rustudio|roblox), using rustudio");
                 ToolImpl::Rustudio
             }
         }
@@ -1347,7 +1347,7 @@ fn choice_default_for(key: &str, _weak: bool, android: bool) -> Option<&'static 
 }
 
 /// Normalizes legacy saved/env choice values (e.g. `"manual"` -> `"custom"`
-/// for `"quality"` when loading older `rustudio-settings.json` files).
+/// for `"quality"` when loading older `mobile-studio-settings.json` files).
 pub fn normalize_choice_value<'a>(key: &str, value: &'a str) -> &'a str {
     let trimmed = value.trim();
     if key == "quality" && trimmed.eq_ignore_ascii_case("manual") {

@@ -127,8 +127,8 @@ pub fn should_show_post_update_changelog(
 /// data from a previous installation (distinguishing an upgrade from `r4` vs. a
 /// brand-new fresh install).
 pub fn has_existing_user_data() -> bool {
-    let cfg_dir = rustudio_core::paths::config().join("rustudio");
-    cfg_dir.join("rustudio-settings.json").is_file()
+    let cfg_dir = rustudio_core::paths::config().join("mobile-studio");
+    cfg_dir.join("mobile-studio-settings.json").is_file()
         || cfg_dir.join("recent.txt").is_file()
         || cfg_dir.join("layout.json").is_file()
 }
@@ -398,7 +398,7 @@ fn http_agent() -> ureq::Agent {
             .timeout_global(Some(Duration::from_secs(20)))
             .max_idle_connections_per_host(rustudio_account::http::MAX_IDLE_CONNECTIONS_PER_HOST)
             .max_idle_connections(rustudio_account::http::MAX_IDLE_CONNECTIONS)
-            .user_agent(concat!("rustudio/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("mobile-studio/", env!("CARGO_PKG_VERSION")))
             .build(),
     )
 }

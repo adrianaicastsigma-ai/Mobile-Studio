@@ -63,7 +63,7 @@ pub fn install_dir() -> PathBuf {
             return PathBuf::from(p);
         }
     }
-    crate::paths::data().join("rustudio/studio")
+    crate::paths::data().join("mobile-studio/studio")
 }
 
 /// The downloaded Studio root, when a complete download is there.
@@ -406,7 +406,7 @@ fn agent() -> ureq::Agent {
             .timeout_recv_body(None)
             .timeout_global(None)
             .max_idle_connections_per_host(0)
-            .user_agent(concat!("rustudio/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("mobile-studio/", env!("CARGO_PKG_VERSION")))
             .build();
         rustudio_account::http::agent(config)
     });
@@ -423,7 +423,7 @@ fn meta_agent() -> ureq::Agent {
             .timeout_per_read(Some(Duration::from_secs(30)))
             .timeout_global(Some(Duration::from_secs(45)))
             .max_idle_connections_per_host(0)
-            .user_agent(concat!("rustudio/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("mobile-studio/", env!("CARGO_PKG_VERSION")))
             .build();
         rustudio_account::http::agent(config)
     });
@@ -919,7 +919,7 @@ const CLASSIC_OOF_PKG: &str = "version-58ed123c874e44c1-content-sounds.zip";
 /// Where rustudio keeps the classic Oof it fetched from Roblox's CDN (its own
 /// data folder: never inside a Studio install, never in the repo).
 pub fn classic_oof() -> PathBuf {
-    crate::paths::data().join("rustudio/classic-sounds/uuhhh.mp3")
+    crate::paths::data().join("mobile-studio/classic-sounds/uuhhh.mp3")
 }
 
 /// Fetch the classic Oof in the background, once, unless it is already here.

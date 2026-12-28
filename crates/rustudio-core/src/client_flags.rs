@@ -130,11 +130,11 @@ pub fn current() -> Option<Arc<Flags>> {
 }
 
 fn cache_file() -> PathBuf {
-    crate::paths::data().join("rustudio/client-flags/PCDesktopClient.json")
+    crate::paths::data().join("mobile-studio/client-flags/PCDesktopClient.json")
 }
 
 fn override_file() -> PathBuf {
-    crate::paths::config().join("rustudio/client-flags-override.json")
+    crate::paths::config().join("mobile-studio/client-flags-override.json")
 }
 
 /// Loads the flags for a Play with Roblox's CoreScripts: the kept copy when
@@ -182,7 +182,7 @@ pub fn load() -> String {
 fn fetch() -> Result<Vec<u8>, String> {
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(10)))
-        .user_agent(concat!("rustudio/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("mobile-studio/", env!("CARGO_PKG_VERSION")))
         .build()
         .into();
     crate::studio_content::get(&agent, URL, None)
