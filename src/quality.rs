@@ -232,10 +232,10 @@ impl Graphics {
         if potato {
             s.lite = 31;
             s.sun_cascades = 0;
-            s.shadow_scale = false;
+            s.shadow_scale = 0.0;
             s.light_shadows = false;
             s.ssao = false;
-            s.bloom_levels = false;
+            s.bloom_levels = 0;
             s.dof = false;
             s.clouds = false;
         }
