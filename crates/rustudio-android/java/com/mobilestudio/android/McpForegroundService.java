@@ -21,7 +21,7 @@ public class McpForegroundService extends Service {
 
     private static final String TAG = "MobileStudioMcp";
     private static final String CHANNEL_ID = "mobile_studio_mcp_server";
-    private static final String CHANNEL_NAME = "Mobile Studio MCP Server";
+    private static final String CHANNEL_NAME = "MobileStudio MCP Server";
     private static final String CHANNEL_DESC = "MCP server running in background";
     private static final int NOTIFICATION_ID = 0x52534D43;
 

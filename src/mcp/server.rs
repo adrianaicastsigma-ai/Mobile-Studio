@@ -324,7 +324,7 @@ fn handle(req: &Request, out: &mut TcpStream, tx: &Sender<Job>, shared: &Arc<Mut
             out,
             "401 Unauthorized",
             &h,
-            br#"{"error":"mobile-studio MCP: missing or wrong token (Authorization: Bearer <token>; the MCP panel in Mobile Studio's top bar shows it)"}"#,
+            br#"{"error":"mobile-studio MCP: missing or wrong token (Authorization: Bearer <token>; the MCP panel in MobileStudio's top bar shows it)"}"#,
         );
     }
     let session = req.header("mcp-session-id").map(String::from);
@@ -407,18 +407,18 @@ fn call_editor(tx: &Sender<Job>, shared: &Arc<Mutex<Shared>>, tool: &str, args: 
             }
         } else {
             return ToolResult::error(
-                "Mobile Studio is backgrounded on Android; bring it to the foreground before calling MCP tools.",
+                "MobileStudio is backgrounded on Android; bring it to the foreground before calling MCP tools.",
             );
         }
     }
     let (reply, rx) = channel();
     if tx.send(Job { tool: tool.to_string(), args, client: client.to_string(), reply }).is_err() {
-        return ToolResult::error("Mobile Studio's MCP server stopped");
+        return ToolResult::error("MobileStudio's MCP server stopped");
     }
     if let Some(ctx) = shared.lock().unwrap().ctx.clone() {
         ctx.request_repaint();
     }
-    rx.recv_timeout(CALL_TIMEOUT).unwrap_or_else(|_| ToolResult::error("Mobile Studio didn't answer the call (the window closed, or its frame loop is stuck)"))
+    rx.recv_timeout(CALL_TIMEOUT).unwrap_or_else(|_| ToolResult::error("MobileStudio didn't answer the call (the window closed, or its frame loop is stuck)"))
 }
 
 pub struct Reply {
@@ -457,7 +457,7 @@ pub fn handle_message(msg: &J, info: &J, call: &mut dyn FnMut(&str, J) -> ToolRe
             let mut r = ok(json!({
                 "protocolVersion": version,
                 "capabilities": { "tools": { "listChanged": false } },
-                "serverInfo": { "name": "mobile-studio", "title": "Mobile Studio", "version": env!("CARGO_PKG_VERSION") },
+                "serverInfo": { "name": "mobile-studio", "title": "MobileStudio", "version": env!("CARGO_PKG_VERSION") },
                 "instructions": instructions(info),
             }));
             r.initialized = Some(client);

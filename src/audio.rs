@@ -581,7 +581,7 @@ impl Audio {
                     match got {
                         Ok(m) => Output::Ready(m),
                         Err(e) => {
-                            eprintln!("Mobile Studio: {e}; sounds will be silent");
+                            eprintln!("MobileStudio: {e}; sounds will be silent");
                             self.hold = None;
                             Output::Failed(e)
                         }

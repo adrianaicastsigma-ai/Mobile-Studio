@@ -222,7 +222,20 @@ impl Graphics {
     /// the run's `RUSTUDIO_*` switches (a device run's comparison wins
     /// over the saved choices).
     pub fn settings(&self) -> RenderSettings {
-        RenderSettings::level(self.level).with_overrides(&self.over).with_env().normalized()
+        let potato = rustudio_core::rustudio_settings::potato_mode();
+        let base = if potato {
+            RenderSettings::level(1)
+        } else {
+            RenderSettings::level(self.level)
+        };
+        let mut s = base.with_overrides(&self.over).with_env().normalized();
+        if potato {
+            s.ssao = false;
+            s.dof = false;
+            s.clouds = false;
+            s.lite = true;
+        }
+        s
     }
 
     /// Studio's QualityLevel value for the choice (the Studio Settings mirror).

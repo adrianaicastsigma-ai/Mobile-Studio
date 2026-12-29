@@ -564,7 +564,7 @@ pub fn install() {
             body.push('\n');
 
             if let Some(p) = write_pending_panic_report(&body) {
-                eprintln!("Mobile Studio: crash report written to {}", p.display());
+                eprintln!("MobileStudio: crash report written to {}", p.display());
             }
         }
         default_hook(info);
@@ -910,7 +910,7 @@ pub fn unseen_reports() -> Vec<String> {
     let mut lines = Vec::new();
     if let Some(report) = load_pending_crash() {
         lines.push(format!(
-            "Mobile Studio crashed last time ({}): {}. Report: {}",
+            "MobileStudio crashed last time ({}): {}. Report: {}",
             report.title,
             report.summary,
             report.source_path.display()

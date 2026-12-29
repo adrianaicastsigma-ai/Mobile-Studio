@@ -5,13 +5,13 @@
   <img src="assets/icons/rustudio-256.png" width="128" alt="rustudio icon">
 </p>
 
-<h1 align="center">Mobile Studio (Android)</h1>
+<h1 align="center">MobileStudio (Android)</h1>
 
 <p align="center">
   <a href="https://discord.gg/8EX6cpgsRx"><img src="https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white" alt="Join the rustudio Discord"></a>
 </p>
 
-> **This is Mobile Studio, a modified fork and not an official Rustudio release.**
+> **This is MobileStudio, a modified fork and not an official Rustudio release.**
 > Forked from [GoyDevv/Rustudio-Android](https://github.com/GoyDevv/Rustudio-Android) (now [BludosG/Rustudio-Android](https://github.com/BludosG/Rustudio-Android)), itself based on [rustudio-org/rustudio](https://github.com/rustudio-org/rustudio). Licensed GPL-3.0-only: see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md) for attribution and the list of modifications. Get the APK from the [Releases page](https://github.com/adrianaicastsigma-ai/Mobile-Studio/releases) of this repository.
 
 > Thanks to https://github.com/rippelz/ for his awesome re work in Pc. please check out his repo and support him too, He is bringing it to iOS https://github.com/rustudio-org/rustudio/

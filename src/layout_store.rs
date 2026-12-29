@@ -243,7 +243,7 @@ pub fn load() -> Option<Layout> {
     match serde_json::from_str::<Layout>(&text) {
         Ok(l) => migrate_layout(l),
         Err(e) => {
-            eprintln!("Mobile Studio: ignoring {}: {e}", path().display());
+            eprintln!("MobileStudio: ignoring {}: {e}", path().display());
             None
         }
     }

@@ -4828,7 +4828,7 @@ pub fn luau_flags() {
     ONCE.call_once(|| {
         for f in ["LuauCompileReuseLocalRegs", "LuauCompileReuseLowersLimit"] {
             if Lua::set_fflag(f, true).is_err() {
-                eprintln!("Mobile Studio: Luau flag {f} missing");
+                eprintln!("MobileStudio: Luau flag {f} missing");
             }
         }
     });

@@ -167,7 +167,7 @@ pub fn install() {
                 notes_block()
             );
             if let Some(p) = write_report(&body) {
-                eprintln!("Mobile Studio: crash report written to {}", p.display());
+                eprintln!("MobileStudio: crash report written to {}", p.display());
             }
         }
         default_hook(info);

@@ -776,10 +776,10 @@ impl Editor {
                             status_pill(ui, "1", alpha_tint(t.accent, 36), t.accent);
                             ui.vertical(|ui| {
                                 ui.label(RichText::new("Name").small().color(t.text_dim));
-                                ui.label(RichText::new("Mobile Studio").monospace().strong().color(t.text));
+                                ui.label(RichText::new("MobileStudio").monospace().strong().color(t.text));
                             });
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                copy_button(ui, t, "claude_name", "Copy", "Mobile Studio", false);
+                                copy_button(ui, t, "claude_name", "Copy", "MobileStudio", false);
                             });
                         });
                     });
@@ -868,7 +868,7 @@ impl Editor {
                     sub_box_frame(t).show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.vertical(|ui| {
-                                ui.label(RichText::new("Mobile Studio Custom GPT (Optional)").size(12.0).strong().color(t.text));
+                                ui.label(RichText::new("MobileStudio Custom GPT (Optional)").size(12.0).strong().color(t.text));
                                 ui.label(
                                     RichText::new("Paste your 100-character Connect Code directly into the chat.")
                                         .small()

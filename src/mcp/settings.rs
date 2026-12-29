@@ -192,7 +192,7 @@ impl McpSettings {
             .and_then(|t| match serde_json::from_str::<McpSettings>(&t) {
                 Ok(s) => Some(s),
                 Err(e) => {
-                    eprintln!("Mobile Studio: ignoring the MCP settings ({e})");
+                    eprintln!("MobileStudio: ignoring the MCP settings ({e})");
                     None
                 }
             })

@@ -618,5 +618,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --title "Mobile Studio $TAG" --generate-notes
+            gh release create "$TAG" "${FILES[@]}" --title "MobileStudio $TAG" --generate-notes
           fi

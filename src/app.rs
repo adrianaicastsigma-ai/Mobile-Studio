@@ -700,7 +700,7 @@ impl RustudioApp {
             local_load: LocalLoadState::default(),
         };
         ed.info(format!(
-            "Mobile Studio {} ready. Reflection database has {} classes.",
+            "MobileStudio {} ready. Reflection database has {} classes.",
             env!("CARGO_PKG_VERSION"),
             doc::db().classes.len()
         ));
@@ -4138,12 +4138,12 @@ impl Editor {
             && self.terrain_ed.tool.is_some_and(crate::terrain_editor::Tool::is_region)
         {
             if self.terrain_ed.clipboard.is_some() && self.harness.selftest.is_none() {
-                ctx.copy_text("Mobile Studio: terrain region copied".to_string());
+                ctx.copy_text("MobileStudio: terrain region copied".to_string());
             }
             return;
         }
         if self.clipboard.is_some() && self.harness.selftest.is_none() {
-            ctx.copy_text(format!("Mobile Studio: {} object(s) copied", self.game.doc.selection.len()));
+            ctx.copy_text(format!("MobileStudio: {} object(s) copied", self.game.doc.selection.len()));
         }
     }
 
@@ -4869,7 +4869,7 @@ impl Editor {
                     .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
                     .max_width(420.0)
                     .show(ctx, |ui| {
-                        ui.label("Mobile Studio could not download Roblox Studio's built-in assets (default character, player scripts, fonts, and textures) over the network.");
+                        ui.label("MobileStudio could not download Roblox Studio's built-in assets (default character, player scripts, fonts, and textures) over the network.");
                         ui.add_space(6.0);
                         ui.label(egui::RichText::new(err).small().weak());
                         ui.add_space(10.0);
@@ -5390,7 +5390,7 @@ impl RustudioApp {
                 }
                 Err(_) => {
                     w.fails += 1;
-                    eprintln!("Mobile Studio: panel window {} could not be shown ({} frames)", w.key, w.fails);
+                    eprintln!("MobileStudio: panel window {} could not be shown ({} frames)", w.key, w.fails);
                     ctx.request_repaint();
                     w.fails >= rustudio_core::mech::PANEL_WINDOW_MAX_FAILS
                 }
@@ -6254,7 +6254,7 @@ impl RustudioApp {
                 crate::studio_settings::ThemeUiAction::ImportXmlTheme => {
                     let req = Request::new()
                         .set_title("Import XML Theme")
-                        .add_filter("Mobile Studio XML Theme", &["xml"]);
+                        .add_filter("MobileStudio XML Theme", &["xml"]);
                     self.ed.dialogs.start(Purpose::ImportXmlTheme, req, Kind::PickFile);
                 }
                 crate::studio_settings::ThemeUiAction::ExportXmlThemeDocs => {
@@ -6404,7 +6404,7 @@ impl RustudioApp {
                         ui.spacing_mut().item_spacing.x = 6.0;
                         crate::icons::logo(ui, 18.0);
                         ui.label(
-                            RichText::new("Mobile Studio")
+                            RichText::new("MobileStudio")
                                 .size(14.0)
                                 .strong()
                                 .color(theme::current().text),

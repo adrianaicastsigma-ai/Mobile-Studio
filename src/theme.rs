@@ -166,7 +166,7 @@ pub fn dark_palette() -> ThemePalette {
     ThemePalette {
         is_light: false,
 
-        // Core Surfaces (near-black Mobile Studio surfaces)
+        // Core Surfaces (near-black MobileStudio surfaces)
         canvas: rgb(0x0A, 0x0A, 0x0C),
         bar: rgb(0x0D, 0x0D, 0x10),
         chrome: rgb(0x10, 0x10, 0x13),
@@ -1335,12 +1335,12 @@ pub fn generate_xml_documentation() -> String {
      - #RRGGBBAA  (e.g. #E11D2E33 for translucent overlays/highlights)
   5. Contrast tip: keep at least 4.5:1 contrast between `text` and `panel`/`card`,
      and keep `text_on_accent` readable over `accent`.
-  6. Import via Studio Settings -> Mobile Studio -> Themes -> "Import XML Theme File".
+  6. Import via Studio Settings -> MobileStudio -> Themes -> "Import XML Theme File".
 
   NOTE: This file is itself a valid, immediately importable XML theme!
   ============================================================================
 -->
-<MobileStudioTheme name="Mobile Studio Custom Template" base="dark" author="Mobile Studio" version="1">
+<MobileStudioTheme name="MobileStudio Custom Template" base="dark" author="MobileStudio" version="1">
   <Colors>
 "#,
     );

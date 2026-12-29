@@ -147,7 +147,7 @@ pub fn init(persist: bool) {
         .and_then(|t| match serde_json::from_str::<serde_json::Map<String, Value>>(&t) {
             Ok(m) => Some(m),
             Err(e) => {
-                eprintln!("Mobile Studio: ignoring {}: {e}", f.display());
+                eprintln!("MobileStudio: ignoring {}: {e}", f.display());
                 None
             }
         })

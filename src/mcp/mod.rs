@@ -387,10 +387,10 @@ impl Mcp {
         self.shared.lock().unwrap().clients.clear();
         // Calls still queued or running get an answer.
         for p in self.pending.drain(..) {
-            let _ = p.reply.send(ToolResult::error("Mobile Studio's MCP server was turned off"));
+            let _ = p.reply.send(ToolResult::error("MobileStudio's MCP server was turned off"));
         }
         for (job, _, _) in self.confirm.drain(..) {
-            let _ = job.reply.send(ToolResult::error("Mobile Studio's MCP server was turned off"));
+            let _ = job.reply.send(ToolResult::error("MobileStudio's MCP server was turned off"));
         }
         if let Some(f) = self.session_file.take() {
             let _ = std::fs::remove_file(f);

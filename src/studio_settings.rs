@@ -156,7 +156,7 @@ pub const RUSTUDIO_GENERAL_PAGE: usize = PAGES.len() + 4;
 
 /// Backwards-compatible alias for the first Rustudio settings page.
 pub const RUSTUDIO_PAGE: usize = RUSTUDIO_THEMES_PAGE;
-const RUSTUDIO_PAGE_NAME: &str = "mobile studio";
+const RUSTUDIO_PAGE_NAME: &str = "MobileStudio";
 
 #[derive(Clone, Copy, Debug)]
 struct RustudioSubPage {
@@ -318,7 +318,7 @@ fn load_into(s: &mut Store, f: &std::path::Path) {
     let map: serde_json::Map<String, serde_json::Value> = match serde_json::from_str(&text) {
         Ok(m) => m,
         Err(e) => {
-            eprintln!("Mobile Studio: ignoring {}: {e}", f.display());
+            eprintln!("MobileStudio: ignoring {}: {e}", f.display());
             return;
         }
     };
@@ -827,7 +827,7 @@ impl Dialog {
             self.page = RUSTUDIO_PLUGINS_PAGE;
         } else if page.eq_ignore_ascii_case("general") || page.eq_ignore_ascii_case("general & sync") {
             self.page = RUSTUDIO_GENERAL_PAGE;
-        } else if page.eq_ignore_ascii_case(RUSTUDIO_PAGE_NAME) || page.eq_ignore_ascii_case("rustudio") {
+        } else if page.eq_ignore_ascii_case(RUSTUDIO_PAGE_NAME) || page.eq_ignore_ascii_case("mobile studio") || page.eq_ignore_ascii_case("rustudio") {
             self.page = RUSTUDIO_PAGE;
         }
     }

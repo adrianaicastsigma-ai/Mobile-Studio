@@ -655,7 +655,7 @@ impl Audio {
                             return Some(m);
                         }
                         Err(e) => {
-                            eprintln!("Mobile Studio: {e}; sounds will be silent");
+                            eprintln!("MobileStudio: {e}; sounds will be silent");
                             self.hold = None;
                             Output::Failed(e)
                         }
@@ -1750,7 +1750,7 @@ fn graph_device() -> Option<&'static Arc<GraphDevice>> {
                                 }
                             }
                             Err(e) => {
-                                eprintln!("Mobile Studio: graph audio output unavailable: {e}");
+                                eprintln!("MobileStudio: graph audio output unavailable: {e}");
                                 dev_flag.failed.store(true, Ordering::Relaxed);
                             }
                         }

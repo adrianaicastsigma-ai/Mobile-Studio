@@ -202,7 +202,7 @@ impl FileSyncSettings {
             .and_then(|t| match serde_json::from_str::<FileSyncSettings>(&t) {
                 Ok(s) => Some(s),
                 Err(e) => {
-                    eprintln!("Mobile Studio: ignoring the File Sync settings ({e})");
+                    eprintln!("MobileStudio: ignoring the File Sync settings ({e})");
                     None
                 }
             })

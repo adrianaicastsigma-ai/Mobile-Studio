@@ -244,7 +244,7 @@ fn shared_storage() -> PathBuf {
 }
 
 fn roots(_storage_access: bool) -> Vec<Root> {
-    let mut v = vec![Root { label: "Mobile Studio", path: super::data_dir() }];
+    let mut v = vec![Root { label: "MobileStudio", path: super::data_dir() }];
     let imported = super::data_dir().join("Imported");
     let _ = std::fs::create_dir_all(&imported);
     v.push(Root { label: "Imported", path: imported });
@@ -2181,7 +2181,7 @@ fn skip_crashed(p: &Path) -> bool {
     }
     let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let line = format!(
-        "Mobile Studio ended within {} s of opening {name} the last time, so it wasn't opened again by itself. \
+        "MobileStudio ended within {} s of opening {name} the last time, so it wasn't opened again by itself. \
          File ▸ Open Recent opens it on purpose (adb logcat -s rustudio RustStdoutStderr tells what ended the last start).",
         SETTLED.as_secs()
     );

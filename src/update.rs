@@ -254,7 +254,7 @@ impl Updater {
                 let bg_resp = ui.allocate_rect(screen, Sense::click_and_drag());
                 ui.painter().rect_filled(bg_resp.rect, 0.0, pal.canvas);
 
-                // Top-left Mobile Studio brand lockup (own bundled app icon + bold "Mobile Studio").
+                // Top-left MobileStudio brand lockup (own bundled app icon + bold "MobileStudio").
                 let brand_pos = screen.min + Vec2::new(18.0, 14.0);
                 let brand_rect = egui::Rect::from_min_size(brand_pos, Vec2::new(180.0, 28.0));
                 ui.scope_builder(egui::UiBuilder::new().max_rect(brand_rect), |ui| {
@@ -262,7 +262,7 @@ impl Updater {
                         ui.spacing_mut().item_spacing.x = 8.0;
                         crate::icons::logo(ui, 22.0);
                         ui.label(
-                            RichText::new("Mobile Studio")
+                            RichText::new("MobileStudio")
                                 .size(15.5)
                                 .strong()
                                 .color(pal.text),
@@ -357,7 +357,7 @@ impl Updater {
                                             ui.vertical(|ui| {
                                                 ui.spacing_mut().item_spacing.y = 3.0;
                                                 ui.label(
-                                                    RichText::new(format!("Mobile Studio {}", rel.version))
+                                                    RichText::new(format!("MobileStudio {}", rel.version))
                                                         .size(16.0)
                                                         .strong()
                                                         .color(pal.text),
@@ -986,9 +986,9 @@ fn install_root() -> Result<PathBuf, String> {
         exe.ancestors()
             .find(|p| p.extension().is_some_and(|x| x == "app"))
             .map(Path::to_path_buf)
-            .ok_or_else(|| "Mobile Studio isn't running from an .app bundle".into())
+            .ok_or_else(|| "MobileStudio isn't running from an .app bundle".into())
     } else {
-        exe.parent().map(Path::to_path_buf).ok_or_else(|| "Mobile Studio's folder is unknown".into())
+        exe.parent().map(Path::to_path_buf).ok_or_else(|| "MobileStudio's folder is unknown".into())
     }
 }
 

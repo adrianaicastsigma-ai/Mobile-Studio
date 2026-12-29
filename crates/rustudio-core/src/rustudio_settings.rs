@@ -1,4 +1,4 @@
-//! Mobile Studio's own options (File > Studio Settings > "mobile studio" page): the
+//! MobileStudio's own options (File > Studio Settings > "mobile studio" page): the
 //! behaviours that were only reachable through `RUSTUDIO_*` environment
 //! variables. Roblox Studio's settings stay in src/studio_settings.rs; these
 //! are rustudio's additions and live in their own file,
@@ -106,7 +106,7 @@ impl ToolImpl {
     }
 }
 
-pub const TOOL_IMPLS: &[(&str, &str)] = &[("mobile-studio", "Mobile Studio's"), ("roblox", "Roblox's")];
+pub const TOOL_IMPLS: &[(&str, &str)] = &[("mobile-studio", "MobileStudio's"), ("roblox", "Roblox's")];
 
 /// Duplicated Studio tools that can use either rustudio's native
 /// implementation or Roblox's built-in plugin when built-in plugins are on.
@@ -421,6 +421,14 @@ pub const OPTS: &[Opt] = &[
             ("175", "175%"),
             ("200", "200%"),
         ]),
+    },
+    Opt {
+        key: "potato_mode",
+        cat: "Interface",
+        label: "Potato mode (low-end devices)",
+        desc: "Performance saver for weak phones: lowest graphics quality, no shadows, SSAO, bloom or depth of field, and the lite shader. On by default on Android.",
+        env: "RUSTUDIO_POTATO_MODE",
+        kind: OptKind::Bool,
     },
     Opt {
         key: "interface_mode",
@@ -784,7 +792,7 @@ pub fn init(persist: bool) {
         .and_then(|t| match serde_json::from_str::<serde_json::Map<String, Value>>(&t) {
             Ok(m) => Some(m),
             Err(e) => {
-                eprintln!("Mobile Studio: ignoring {}: {e}", f.display());
+                eprintln!("MobileStudio: ignoring {}: {e}", f.display());
                 None
             }
         })
@@ -1130,7 +1138,7 @@ pub fn resolve_tool_impl(env: Option<&str>, saved: Option<&Value>) -> ToolImpl {
             {
                 ToolImpl::Rustudio
             } else {
-                eprintln!("Mobile Studio: unknown tool choice {v:?} (mobile-studio|rustudio|roblox), using Mobile Studio");
+                eprintln!("MobileStudio: unknown tool choice {v:?} (mobile-studio|rustudio|roblox), using MobileStudio");
                 ToolImpl::Rustudio
             }
         }
@@ -1516,6 +1524,16 @@ pub fn interface_mode() -> InterfaceMode {
 }
 
 /// True when the touch-first mobile interface is in effect.
+/// Low-end (potato) performance mode: forces the lowest graphics
+/// settings regardless of the quality level. On by default on Android.
+pub fn potato_mode() -> bool {
+    resolve_bool_opt(
+        env("RUSTUDIO_POTATO_MODE").as_deref(),
+        saved("potato_mode").as_ref(),
+        bool_default("potato_mode"),
+    )
+}
+
 pub fn mobile_interface() -> bool {
     interface_mode() == InterfaceMode::Mobile
 }
@@ -1941,6 +1959,7 @@ pub fn shown(o: &Opt) -> Shown {
         "show_view_selector" => Shown::Bool(show_view_selector()),
         "ui_scale" => Shown::Choice(ui_scale_choice_index()),
         "interface_mode" => Shown::Choice(if mobile_interface() { 1 } else { 0 }),
+        "potato_mode" => Shown::Bool(potato_mode()),
         "virtual_mouse" => Shown::Bool(virtual_mouse_enabled()),
         "virtual_mouse_sensitivity" => Shown::Choice(performance_choice("virtual_mouse_sensitivity")),
         "virtual_mouse_auto_hide" => Shown::Bool(virtual_mouse_auto_hide()),
@@ -2012,6 +2031,7 @@ pub fn bool_default(key: &str) -> bool {
         | "virtual_mouse_natural_scroll"
         | "camera_invert_y" => false,
         "debug_logging" => cfg!(target_os = "android"),
+        "potato_mode" => cfg!(target_os = "android"),
         "mobile_floating_windows" => cfg!(target_os = "android"),
         "editor_joystick" | "virtual_mouse" => mobile_interface(),
         _ => true,

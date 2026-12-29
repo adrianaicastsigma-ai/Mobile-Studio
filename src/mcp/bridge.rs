@@ -63,9 +63,9 @@ impl Bridge {
             return list
                 .into_iter()
                 .find(|v| v["pid"].as_u64() == Some(pid))
-                .ok_or_else(|| format!("Mobile Studio pid {pid} has no MCP on (closed, or MCP turned off); rustudio_windows lists the others"));
+                .ok_or_else(|| format!("MobileStudio pid {pid} has no MCP on (closed, or MCP turned off); rustudio_windows lists the others"));
         }
-        list.into_iter().next().ok_or_else(|| "No Mobile Studio window has MCP on. Open Mobile Studio and turn MCP on (the MCP button in the top bar, beside Collaborate).".into())
+        list.into_iter().next().ok_or_else(|| "No MobileStudio window has MCP on. Open MobileStudio and turn MCP on (the MCP button in the top bar, beside Collaborate).".into())
     }
 
     fn call(&mut self, name: &str, args: &J) -> J {
@@ -89,7 +89,7 @@ impl Bridge {
                         self.pid = Some(p);
                         text(format!("Using rustudio pid {p}"), false)
                     }
-                    Some(p) => text(format!("No Mobile Studio window with pid {p} has MCP on"), true),
+                    Some(p) => text(format!("No MobileStudio window with pid {p} has MCP on"), true),
                 }
             }
             _ => {
@@ -102,10 +102,10 @@ impl Bridge {
                 match post(port, &self.token, &msg) {
                     Ok(r) => match (r.get("result"), r.get("error")) {
                         (Some(res), _) => res.clone(),
-                        (_, Some(e)) => text(format!("Mobile Studio: {}", e["message"].as_str().unwrap_or("error")), true),
-                        _ => text("Mobile Studio sent an empty answer", true),
+                        (_, Some(e)) => text(format!("MobileStudio: {}", e["message"].as_str().unwrap_or("error")), true),
+                        _ => text("MobileStudio sent an empty answer", true),
                     },
-                    Err(e) => text(format!("Mobile Studio pid {}: {e}", w["pid"]), true),
+                    Err(e) => text(format!("MobileStudio pid {}: {e}", w["pid"]), true),
                 }
             }
         }
@@ -122,15 +122,15 @@ impl Bridge {
                 result(&id, json!({
                     "protocolVersion": version,
                     "capabilities": { "tools": { "listChanged": false } },
-                    "serverInfo": { "name": "mobile-studio", "title": "Mobile Studio", "version": env!("CARGO_PKG_VERSION") },
+                    "serverInfo": { "name": "mobile-studio", "title": "MobileStudio", "version": env!("CARGO_PKG_VERSION") },
                     "instructions": "Drives open RuStudio windows (a native Roblox Studio) live: the place tree, properties, scripts, Luau in edit / Play, Output, screenshots, Play / Stop, place files and Team Create. Calls go to one window: rustudio_windows lists them, rustudio_use_window picks one (else the only / most recent). Paths are GetFullName paths. On a live Team Create place writes reach every collaborator; script edits become drafts (team_create_commit_drafts, then team_create_wait). For RuANIMATOR animations, use anim_inspect_rig -> anim_create -> anim_playback with local joint Euler angles (rot_deg) and optional local offset (pos), never world-space CFrames.",
                 }))
             }
             "ping" => result(&id, json!({})),
             "tools/list" => {
                 let mut tools = super::tools::list();
-                tools.push(json!({ "name": "rustudio_windows", "description": "Lists the open Mobile Studio windows with MCP on (pid, title, place, mode, url) and which one calls go to.", "inputSchema": { "type": "object", "properties": {} }, "annotations": { "readOnlyHint": true } }));
-                tools.push(json!({ "name": "rustudio_use_window", "description": "Sends the following calls to the Mobile Studio window with this pid (omit pid for the most recently updated one).", "inputSchema": { "type": "object", "properties": { "pid": { "type": "integer" } } }, "annotations": { "readOnlyHint": true } }));
+                tools.push(json!({ "name": "rustudio_windows", "description": "Lists the open MobileStudio windows with MCP on (pid, title, place, mode, url) and which one calls go to.", "inputSchema": { "type": "object", "properties": {} }, "annotations": { "readOnlyHint": true } }));
+                tools.push(json!({ "name": "rustudio_use_window", "description": "Sends the following calls to the MobileStudio window with this pid (omit pid for the most recently updated one).", "inputSchema": { "type": "object", "properties": { "pid": { "type": "integer" } } }, "annotations": { "readOnlyHint": true } }));
                 result(&id, json!({ "tools": tools }))
             }
             "tools/call" => {
@@ -187,7 +187,7 @@ mod tests {
         assert!(names.contains(&"run_luau") && names.contains(&"rustudio_windows"));
         let call = b.handle(&json!({ "jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": { "name": "get_tree" } })).unwrap();
         assert_eq!(call["result"]["isError"], true);
-        assert!(call["result"]["content"][0]["text"].as_str().unwrap().contains("No Mobile Studio window has MCP on"));
+        assert!(call["result"]["content"][0]["text"].as_str().unwrap().contains("No MobileStudio window has MCP on"));
         assert!(b.handle(&json!({ "jsonrpc": "2.0", "method": "notifications/initialized" })).is_none());
     }
 }
