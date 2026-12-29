@@ -230,10 +230,14 @@ impl Graphics {
         };
         let mut s = base.with_overrides(&self.over).with_env().normalized();
         if potato {
+            s.lite = 31;
+            s.sun_cascades = 0;
+            s.shadow_scale = false;
+            s.light_shadows = false;
             s.ssao = false;
+            s.bloom_levels = false;
             s.dof = false;
             s.clouds = false;
-            s.lite = true;
         }
         s
     }
